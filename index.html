@@ -525,28 +525,7 @@ function setHc(t){$("#hcMini").textContent=t;$("#hc").textContent=t}
 const MAX_CONCURRENT=5;
 let hcRun=false,hcStop=false;
 async function verify(){
- if(hcRun){hcStop=true;return}
- const now=Date.now(),TTL=6*36e5,todo=[],seen=new Set();
- [...channelsAll].sort((a,b)=>RO[a.reg]-RO[b.reg]).forEach(c=>c.urls.forEach(u=>{const h=health[u];if(!seen.has(u)&&(!h||now-h[1]>TTL)){seen.add(u);todo.push(u)}}));
- if(!todo.length)return setHc("Señales verificadas hace menos de 6 h.");
- hcRun=true;hcStop=false;$("#bVerify").textContent="■ Detener";
- let done=0,ok=0,dead=0,abort=false;
- async function worker(){
-  while(todo.length&&!hcStop&&!abort){
-   const u=todo.shift();let r;
-   try{
-     const pr=async()=>(await(await fetch("/check?u="+encodeURIComponent(u))).json()).ok?1:0;
-     r=await pr();
-     if(!r)r=await pr(); // un reintento rápido
-   }catch{abort=true;break}
-   health[u]=[r,Date.now()];done++;r?ok++:dead++;
-   if(done%15===0){setHc("Verificando… "+done+"/"+ (done+todo.length) +" · activas "+ok+" · caídas "+dead);if(done%80===0)store.set("lmax20-health",health)}
-  }
- }
- await Promise.all(Array.from({length:MAX_CONCURRENT},worker));
- hcRun=false;$("#bVerify").textContent="✔ Verificar señales";store.set("lmax20-health",health);
- setHc(abort?"Abrí la app con el servidor local (python lmax_football_v20.py) para verificar.":"Verificación: "+ok+" activas, "+dead+" caídas"+(hcStop?" (detenida)":""));
- build();drawSources();render();
+ setHc("La verificación automática de señales necesita un backend. En esta versión gratuita, el catálogo y la reproducción siguen disponibles; la comprobación de canales está pausada.");
 }
 $("#bVerify").onclick=verify;$("#sVerify").onclick=verify;
 function drawSet(){
