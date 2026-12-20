@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LMAX FOOTBALL V20</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#060b10;--chalk:#f2efe6;--amber:#ffc94a;--line:rgba(242,239,230,.16);--panel:rgba(10,20,22,.74);--red:#ff5d5d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--chalk);font:15px/1.5 Figtree,Arial,sans-serif}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+header,main{position:relative;z-index:1}
+header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 5%;background:rgba(6,11,16,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5;flex-wrap:wrap}
+h1,h2,.hero h2{font-family:"Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:0}
+h1{font-size:28px;letter-spacing:3px}
+h2{font-size:26px;margin:30px 0 10px}
+#status{color:var(--amber);font-size:13px}
+main{max-width:1280px;margin:auto;padding:24px}
+.hero{padding:50px 3% 30px;min-height:42vh;display:flex;flex-direction:column;justify-content:center}
+.hero h2{font-size:clamp(44px,9vw,110px);line-height:.92;margin:0 0 14px;font-weight:900}
+.hero h2 span{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-70deg);animation:drop .8s cubic-bezier(.2,.9,.3,1.2) forwards}
+.hero p{max-width:520px;color:#c9d3cf;margin:0 0 18px}
+.stats{display:flex;gap:28px;flex-wrap:wrap}.stats b{display:block;font:900 38px "Big Shoulders Display",Impact;color:var(--amber)}.stats span{font-size:12px;color:#9fb0aa}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;backdrop-filter:blur(6px)}
+.stage{display:grid;grid-template-columns:1fr;gap:12px;transition:all .4s}
+video{width:100%;background:#000;border-radius:4px;max-height:62vh;display:block}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
+button,input,select{padding:10px 13px;border-radius:4px;border:1px solid var(--line);background:rgba(20,34,36,.85);color:var(--chalk);font:inherit;transition:transform .15s,border-color .2s,background .2s}
+button{cursor:pointer}button:hover{transform:translateY(-2px);border-color:var(--amber)}button:active{transform:scale(.95)}
+button.active,.chip.on{background:var(--amber);color:#1a1405;border-color:var(--amber)}
+.chip{font-size:13px;padding:7px 11px}.chip small{opacity:.7;margin-left:4px}
+#search,#mq{flex:1;min-width:200px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.spin{animation:pulse .8s infinite}
+.muted{color:#9fb0aa;font-size:12px;margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;perspective:900px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 12px 12px 64px;min-height:84px;cursor:pointer;opacity:0;transform:translateY(18px) scale(.96);animation:rise .5s ease forwards;animation-delay:var(--d,0s);transition:border-color .2s,box-shadow .2s;overflow:hidden}
+.card.nolead{padding-left:12px}
+.card.tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.03)}
+.card:hover{border-color:var(--amber);box-shadow:0 0 22px rgba(255,201,74,.18)}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,201,74,.16),transparent 55%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover::after{opacity:1}
+.card.playing{border-color:var(--amber);animation:rise .5s ease forwards,glow 1.6s infinite}
+.card.down{opacity:.5!important;border-style:dashed}
+.card img{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:44px;height:44px;object-fit:contain;background:rgba(255,255,255,.08);border-radius:4px;padding:3px}
+.card strong{display:block;font-size:15px;padding-right:22px}
+.tag{color:var(--amber);font-size:12px}
+.badge{display:inline-block;font-size:10px;border:1px solid var(--amber);color:var(--amber);border-radius:3px;padding:0 5px;margin-left:5px}.badge.r{border-color:var(--red);color:var(--red)}
+.star{position:absolute;top:6px;right:6px;padding:0 6px;font-size:16px;background:none;border:0;color:#789}.star.on{color:var(--amber)}.star:hover{transform:scale(1.3) rotate(18deg)}
+.premium{border-color:#7a6230;padding-left:12px}.premium strong{color:#e9c16b}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;animation:pulse 1s infinite}
+#toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;gap:6px;align-items:center}
+.toast{background:#101c1f;border:1px solid var(--amber);padding:9px 16px;border-radius:4px;animation:rise .3s forwards;opacity:0}
+.kbd{font:12px monospace;border:1px solid var(--line);border-radius:3px;padding:0 5px}
+body.theater main>*:not(.stage):not(header){opacity:.18;pointer-events:none;transition:opacity .4s}
+body.theater .stage{position:sticky;top:60px;z-index:3}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button.active{background:var(--amber);color:#1a1405;border-color:var(--amber)}
+h3.sec{grid-column:1/-1;font:900 22px "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:16px 0 2px;color:var(--amber)}
+#matches{display:flex;flex-direction:column;gap:8px}#matches h3.sec{margin:14px 0 0}
+.match{display:grid;grid-template-columns:120px 1fr 70px 1fr auto auto;gap:8px;align-items:center;opacity:0;animation:rise .4s forwards;animation-delay:var(--d,0s);padding:8px 12px}
+.match b{text-align:center;font-size:18px}
+.team{text-align:left;background:none;border:0;padding:4px;font-weight:600}.team:hover{transform:none;color:var(--amber)}.team.on{color:var(--amber)}
+.when{font-size:13px;color:#9fb0aa}.liveM .when{color:var(--red);font-weight:700;animation:pulse 1s infinite}.mine{border-color:var(--amber)}
+@media(max-width:700px){.match{grid-template-columns:1fr 50px 1fr}.match .when{grid-column:1/-1}}
+a.card{color:inherit;text-decoration:none;display:block}
+.stage.mini .panel{position:fixed;right:14px;bottom:14px;width:min(360px,92vw);z-index:9;box-shadow:0 8px 30px #000}.stage.mini .ctl,.stage.mini #playing{display:none}
+.compact .card{min-height:58px;padding-top:8px;padding-bottom:8px}.compact .card:not(.nolead){padding-left:52px}.compact .card img{width:34px;height:34px}.compact .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+#qualityBar{display:none;gap:4px;flex-wrap:wrap;margin-top:6px}
+#qualityBar.show{display:flex}
+#qualityBar button{padding:4px 9px;font-size:12px}
+@keyframes drop{to{opacity:1;transform:none}}@keyframes rise{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pulse{50%{opacity:.35}}@keyframes glow{50%{box-shadow:0 0 26px rgba(255,201,74,.45)}}
+@media(max-width:600px){main{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.hero h2 span,.toast{opacity:1;transform:none}}
+</style></head><body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header><h1>LMAX FOOTBALL</h1><nav><button data-go="matches" class="active">⚽ Partidos</button><button data-go="channels">📺 Canales</button><button data-go="countries">🌎 Países</button><button data-go="settings">⚙ Ajustes</button></nav><span id="status">Cargando...</span></header>
+<main>
+<section class="hero"><h2 id="title">Pasión por el fútbol</h2><p>Canales deportivos de Latinoamérica y Europa desde fuentes públicas. Señales agrupadas, verificación local y partidos integrados.</p>
+<div class="stats"><div><b id="nCh">0</b><span>canales</span></div><div><b id="nCo">0</b><span>países</span></div><div><b id="nSg">0</b><span>señales</span></div></div></section>
+
+<section class="stage"><div class="panel"><video id="player" controls playsinline></video>
+<p id="playing" class="muted">Elegí un canal o apretá <span class="kbd">?</span> para ver los atajos.</p>
+<div id="qualityBar"></div>
+<div class="ctl"><button id="bPrev" title="Anterior (P)">⏮</button><button id="bNext" title="Siguiente (N)">⏭</button><button id="bFav" title="Favorito (F)">★ Favorito</button><button id="bRetry" title="Otra señal (R)">↻ Otra señal</button><button id="bPip" title="Imagen en imagen">▣ PiP</button><button id="bTheater" title="Modo teatro (T)">▭ Teatro</button><button id="bBan" title="Descartar canal (X)">✖ Descartar</button><button id="bCopy" title="Copiar enlace para VLC">⧉ Copiar señal</button></div></div></section>
+
+<section data-view="matches"><h2>Partidos</h2><div class="bar" id="days"></div>
+<div class="bar"><input id="mq" placeholder="Buscar equipo o liga..."><button id="mFav">★ Mis equipos</button><button id="mLive">● En vivo</button><select id="mLg"><option value="">Todas las ligas</option></select><button id="mIcs">⇩ Calendario (.ics)</button><span id="mInfo" class="muted"></span></div>
+<div id="matches"></div><h2>Competiciones</h2><div class="grid" id="leagues"></div></section>
+<section data-view="channels" hidden><h2>Canales</h2>
+<div class="bar" id="regions"><button data-region="all" class="active">Todos</button><button data-region="latam">Latinoamérica</button><button data-region="europe">Europa</button><button data-region="favorites">Favoritos ★</button><button data-region="recent">Recientes</button></div>
+<div class="bar"><input id="search" placeholder="Buscar canal o país... ( / )"><select id="country"><option value="">Todos los países</option></select><select id="sort"><option value="region">Por región</option><option value="plays">Más vistos</option><option value="az">A–Z</option><option value="country">Por país</option><option value="hd">HD primero</option><option value="signals">Más señales</option><option value="score">Mejor score</option></select><button id="hdOnly">Solo HD</button></div>
+<div class="bar" id="sources"></div>
+<div class="bar"><button id="refresh">↻ Actualizar catálogo</button><button id="bVerify">✔ Verificar señales</button><span id="hcMini" class="muted"></span><button id="bExport">⇩ Exportar favoritos .m3u</button><button id="bFx">✦ Efectos 3D</button><span id="updated" class="muted"></span></div>
+<p id="count" class="muted"></p><div class="grid" id="channels"></div><div class="bar" style="justify-content:center"><button id="more" hidden>Ver más</button></div>
+
+<h2>Premium</h2><p class="muted">Servicios de pago: LMAX no incluye sus transmisiones. Cada tarjeta abre el sitio oficial.</p><div class="grid" id="premium"></div></section>
+<section data-view="countries" hidden><h2>Países</h2><p class="muted">Toda Latinoamérica y lo más popular de Europa. Tocá un país para ver sus canales.</p><div class="grid" id="countryGrid"></div></section>
+<section data-view="settings" hidden><h2>Ajustes</h2><div class="panel"><p class="muted">Las señales se prueban desde tu PC. Se descartan las que no responden en tu red/país.</p>
+<div class="ctl"><button id="sHide"></button><button id="sAuto"></button><button id="sPreferHd"></button><button id="sVerify">✔ Verificar ahora</button><button id="sClear">Borrar verificaciones</button></div><p id="hc" class="muted"></p>
+<div class="ctl"><button id="sBackup">⇩ Copia de seguridad</button><button id="sRestore">⇧ Restaurar copia</button><input type="file" id="sFile" accept=".json" hidden><button id="sNotif">🔔 Activar avisos de partidos</button></div><div class="ctl"><button id="sCompact"></button><button id="sClearRec">Borrar recientes</button><button id="sUnban"></button></div><div class="ctl" id="accents"><span class="muted">Color de acento:</span></div><p id="stats" class="muted"></p></div></section>
+</main><div id="toasts" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const countrySources={AR:"Argentina",BR:"Brasil",UY:"Uruguay",CL:"Chile",CO:"Colombia",MX:"México",EC:"Ecuador",PY:"Paraguay",PE:"Perú",BO:"Bolivia",VE:"Venezuela",CR:"Costa Rica",PA:"Panamá",GT:"Guatemala",HN:"Honduras",SV:"El Salvador",NI:"Nicaragua",DO:"Rep. Dominicana",CU:"Cuba",PR:"Puerto Rico",ES:"España",GB:"Reino Unido",DE:"Alemania",IT:"Italia",FR:"Francia",PT:"Portugal",NL:"Países Bajos",BE:"Bélgica",TR:"Turquía",CH:"Suiza",AT:"Austria",GR:"Grecia"};
+const latam=["AR","BR","UY","CL","CO","MX","EC","PY","PE","BO","VE","CR","PA","GT","HN","SV","NI","DO","CU","PR"],europe=["ES","GB","DE","IT","FR","PT","NL","BE","TR","CH","AT","GR"];
+const nameCode={};for(const k in countrySources)nameCode[countrySources[k].toLowerCase()]=k;
+Object.assign(nameCode,{brazil:"BR",spain:"ES","united kingdom":"GB",uk:"GB",germany:"DE",italy:"IT",france:"FR",mexico:"MX",peru:"PE",netherlands:"NL",belgium:"BE",turkey:"TR",switzerland:"CH",greece:"GR",panama:"PA",colombia:"CO",ecuador:"EC",bolivia:"BO",paraguay:"PY"});
+const IO="https://iptv-org.github.io/";
+const SRC={
+ sports:{name:"iptv-org · Deportes"},
+ countries:{name:"iptv-org · Países"},
+ api:{name:"iptv-org · API y logos"},
+ freetv:{name:"Free-TV · Gratuitos"}
+};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+/* ---------- estado ---------- */
+let favs=store.get("lmax20-favs",[]),recents=store.get("lmax20-rec",[]),srcOn=store.get("lmax20-src",{sports:1,countries:1,api:1,freetv:1}),fx=store.get("lmax20-fx",true);
+let raw={sports:[],countries:[],api:[],freetv:[]},channelsAll=[],health=store.get("lmax20-health",{}),set=store.get("lmax20-set",{hide:1,auto:1,preferHd:1,compact:0});
+let teams=store.get("lmax20-teams",[]),ban=store.get("lmax20-ban",[]),plays=store.get("lmax20-plays",{});
+let channels=[],view=[],region=store.get("lmax20-region","all"),hdOnly=false,shown=0,current=null,urlIdx=0,hls=null,down=new Set();
+const PAGE=48;
+let playing=false,scrollY=0,mx=0,my=0,kick=0,tint=0x1d8a63,mLiveOnly=false;
+let mediaRecoverFails=0, fallbackTimer=null, startPlayTs=0;
+
+/* ---------- utilidades ---------- */
+function toast(m,ms=3200){const t=document.createElement("div");t.className="toast";t.textContent=m;$("#toasts").append(t);setTimeout(()=>t.remove(),ms)}
+function countUp(el,n){if(reduce){el.textContent=n;return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+function debounce(fn,ms){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}}
+function normTxt(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim()}
+(function(){const t=$("#title"),txt=t.textContent;t.textContent="";[...txt].forEach((ch,i)=>{const s=document.createElement("span");s.textContent=ch===" "?"\u00a0":ch;s.style.animationDelay=(i*55)+"ms";t.append(s)});t.setAttribute("aria-label",txt)})();
+
+/* ---------- escena three.js ---------- */
+(function(){
+ if(!window.THREE)return;
+ const cv=$("#scene"),r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,200);cam.position.set(0,6,14);
+ const pitch=new THREE.Group();scene.add(pitch);
+ const mat=new THREE.LineBasicMaterial({color:0x1d8a63,transparent:true,opacity:.45});
+ const pts=[];for(let i=-20;i<=20;i+=2){pts.push(-40,0,i,40,0,i);pts.push(i*2,0,-20,i*2,0,20)}
+ pitch.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute("position",new THREE.Float32BufferAttribute(pts,3)),mat));
+ const chalk=new THREE.LineBasicMaterial({color:0xf2efe6,transparent:true,opacity:.7});
+ const circ=[];for(let a=0;a<=64;a++){const t=a/64*Math.PI*2;circ.push(new THREE.Vector3(Math.cos(t)*4,.02,Math.sin(t)*4))}
+ pitch.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(circ),chalk));
+ pitch.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([[-14,-9],[14,-9],[14,9],[-14,9],[-14,-9]].map(p=>new THREE.Vector3(p[0],.02,p[1]))),chalk));
+ pitch.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,.02,-9),new THREE.Vector3(0,.02,9)]),chalk));
+ const ball=new THREE.Group(),g=new THREE.IcosahedronGeometry(1.4,1);
+ ball.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xf2efe6,flatShading:true,roughness:.5})));
+ ball.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x10201c})));
+ scene.add(ball);scene.add(new THREE.AmbientLight(0x88aaa0,.7));
+ const sun=new THREE.PointLight(0xffc94a,1.6,60);sun.position.set(6,10,6);scene.add(sun);
+ const N=260,pp=new Float32Array(N*3);for(let i=0;i<N;i++){pp[i*3]=(Math.random()-.5)*60;pp[i*3+1]=Math.random()*20;pp[i*3+2]=(Math.random()-.5)*40}
+ const pg=new THREE.BufferGeometry().setAttribute("position",new THREE.BufferAttribute(pp,3));
+ const parts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffc94a,size:.12,transparent:true,opacity:.8}));scene.add(parts);
+ function size(){r.setPixelRatio(fx?Math.min(devicePixelRatio,2):1);r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+ size();addEventListener("resize",size);window.sceneResize=size;
+ addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ addEventListener("scroll",()=>{scrollY=window.scrollY/Math.max(1,document.body.scrollHeight-innerHeight)},{passive:true});
+ const clock=new THREE.Clock(),target=new THREE.Color();let spin=.4,frame=0;
+ function loop(){
+  if(!reduce)requestAnimationFrame(loop);
+  if(!fx&&(frame++&1))return;
+  const t=clock.getElapsedTime();
+  spin+=((playing?2.4:.5)-spin)*.04;kick*=.92;
+  const th=document.body.classList.contains("theater");
+  ball.rotation.y+=.012*spin;ball.rotation.x+=.006*spin;ball.scale.setScalar(1+kick*.5);
+  ball.position.set(5-scrollY*10+mx*2,3+Math.sin(t*1.6)*(playing?.9:.5)-scrollY*4,0);
+  pitch.position.z=(t*(playing?1.6:.5))%2;parts.rotation.y=t*.02;
+  mat.color.lerp(target.set(tint),.05);sun.intensity+=((th?.5:1.6)-sun.intensity)*.05;
+  if(fx){const pa=pg.attributes.position.array;for(let i=0;i<N;i++){pa[i*3+1]+=.004;if(pa[i*3+1]>20)pa[i*3+1]=0}pg.attributes.position.needsUpdate=true}
+  cam.position.x+=((mx*3)-cam.position.x)*.04;cam.position.y+=((6-my*2-scrollY*3)-cam.position.y)*.04;
+  cam.lookAt(0,1,0);r.render(scene,cam);
+ }
+ loop();
+})();
+
+/* ---------- parseo y fuentes ---------- */
+function codes(c){return (c.country||"").split(/[;,|]/).map(x=>x.trim().toUpperCase()).filter(Boolean)}
+function isFootball(c){return /sport|f[uú]tbol|football|soccer|deport|espn|fox sports|tnt sport|tyc|t\.y\.c|win sports|directv sport|gol tv|teledeporte|dazn|sky sport|bein sport|eleven sport|canal\+ sport|movistar sport|sportv|premiere|liga|champions|fifa|uefa/.test((c.name+" "+c.group).toLowerCase())}
+const isHD=s=>/1080|720|\bfhd\b|\bhd\b/i.test(s||"");
+function parse(text,src,defaultCode=""){
+ const out=[];let name="",country="",group="",logo="";
+ for(const line of text.split(/\r?\n/)){
+  if(line.startsWith("#EXTINF")){
+   name=(line.match(/,(.*)$/)||[])[1]?.trim()||"Canal deportivo";
+   country=(line.match(/tvg-country="([^"]*)"/)||[])[1]||defaultCode;
+   group=(line.match(/group-title="([^"]*)"/)||[])[1]||"Deportes";
+   logo=(line.match(/tvg-logo="([^"]*)"/)||[])[1]||"";
+   if(!country&&nameCode[group.toLowerCase()])country=nameCode[group.toLowerCase()];
+  }else if(/^https?:\/\//i.test(line.trim())){
+   out.push({name,url:line.trim(),country,group,logo,hd:isHD(name),src});name="";country=defaultCode;group="";logo=""}
+ }
+ return out;
+}
+async function getText(u){const r=await fetch(u+(u.includes("?")?"&":"?")+"v="+Date.now());if(!r.ok)throw Error(r.status);return r.text()}
+async function getJson(u){const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()}
+const loaders={
+ sports:async()=>parse(await getText(IO+"iptv/categories/sports.m3u"),"sports"),
+ countries:async()=>(await Promise.all(Object.keys(countrySources).map(c=>getText(IO+"iptv/countries/"+c.toLowerCase()+".m3u").then(t=>parse(t,"countries",c)).catch(()=>[])))).flat(),
+ freetv:async()=>parse(await getText("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"),"freetv"),
+ api:async()=>{
+  const [ch,st,lg]=await Promise.all([getJson(IO+"api/channels.json"),getJson(IO+"api/streams.json"),getJson(IO+"api/logos.json").catch(()=>[])]);
+  const map=new Map(ch.filter(c=>(c.categories||[]).includes("sports")&&!c.is_nsfw&&!c.closed).map(c=>[c.id,c]));
+  const logos=new Map();lg.forEach(l=>{if(!logos.has(l.channel))logos.set(l.channel,l.url)});
+  return st.filter(s=>s.channel&&map.has(s.channel)&&/^https?:/.test(s.url)).map(s=>{const c=map.get(s.channel);return{name:c.name,url:s.url,country:c.country||"",group:"Deportes",logo:logos.get(c.id)||"",hd:isHD(s.quality||s.label||c.name),src:"api"}});
+ }
+};
+function norm(n){return n.toLowerCase().replace(/\(.*?\)|\[.*?\]/g,"").replace(/[^a-z0-9]/g,"")}
+
+/* Score compuesto: vivo*3 + HD*2 + (baja latencia implícita por orden) */
+function signalScore(url, ch){
+  const h=health[url];
+  const alive=(h&&h[0]===1)?3:(h&&h[0]===0)?0:1; // desconocido = 1
+  const hd=isHD(url)||ch.hd?2:0;
+  return alive*3 + hd*2;
+}
+function sortUrlsByScore(ch){
+  ch.urls.sort((a,b)=>{
+    const sa=signalScore(a,ch), sb=signalScore(b,ch);
+    if(sa!==sb)return sb-sa;
+    // estable: HD textual, luego orden original
+    const ha=isHD(a)?1:0, hb=isHD(b)?1:0;
+    return hb-ha;
+  });
+}
+
+function build(){
+ const m=new Map();
+ for(const s in raw){if(!srcOn[s])continue;
+  for(const c of raw[s]){
+   if(!isFootball(c)||!keep(c))continue;
+   const key=norm(c.name)+"|"+(codes(c)[0]||"");let o=m.get(key);
+   if(!o){o={key,name:c.name,urls:[],country:c.country||"",group:c.group,logo:"",hd:false,src:new Set()};m.set(key,o)}
+   if(!o.urls.includes(c.url))o.urls.push(c.url);
+   if(!o.logo&&c.logo)o.logo=c.logo;if(c.hd)o.hd=true;if(!o.country&&c.country)o.country=c.country;o.src.add(s);
+  }}
+ channelsAll=[...m.values()];
+ channelsAll.forEach(o=>{
+   sortUrlsByScore(o);
+   const z=codes(o);o.reg=z.some(x=>latam.includes(x))?"latam":z.some(x=>europe.includes(x))?"europe":"other";
+   o.score=o.urls.reduce((a,u)=>a+signalScore(u,o),0);
+ });
+ applyHealth();
+ const cs=new Set();channels.forEach(c=>codes(c).forEach(x=>cs.add(x)));
+ countUp($("#nCh"),channels.length);countUp($("#nCo"),cs.size);countUp($("#nSg"),channels.reduce((a,c)=>a+c.urls.length,0));
+ $("#status").textContent=channels.length?"● "+channels.length+" canales":"Sin conexión al catálogo";
+ const sel=$("#country"),cur=sel.value;sel.replaceChildren(new Option("Todos los países",""));
+ [...cs].sort((a,b)=>(countrySources[a]||a).localeCompare(countrySources[b]||b)).forEach(c=>sel.add(new Option(countrySources[c]||c,c)));sel.value=cur;
+}
+function drawSources(){
+ const box=$("#sources");box.replaceChildren();
+ for(const s in SRC){const b=document.createElement("button");b.className="chip"+(srcOn[s]?" on":"");
+  b.textContent=SRC[s].name;const sm=document.createElement("small");sm.textContent=raw[s].length;b.append(sm);
+  b.onclick=()=>{srcOn[s]=srcOn[s]?0:1;store.set("lmax20-src",srcOn);build();drawSources();render()};box.append(b)}
+}
+async function load(){
+ $("#refresh").classList.add("spin");$("#status").textContent="Actualizando fuentes...";
+ await Promise.all(Object.keys(loaders).map(async s=>{try{raw[s]=await loaders[s]()}catch{toast("No se pudo leer: "+SRC[s].name)}}));
+ build();drawSources();$("#updated").textContent="Actualizado: "+new Date().toLocaleString();
+ $("#refresh").classList.remove("spin");render();if(set.auto)verify();
+ const last=store.get("lmax20-last",null),lc=channels.find(c=>c.key===last);
+ if(lc&&!current){const l=$("#playing");l.textContent="Último visto: "+lc.name+" — clic para continuar";l.style.cursor="pointer";l.onclick=()=>{l.onclick=null;l.style.cursor="";play(lc)}}
+}
+
+/* ---------- lista ---------- */
+function filtered(){
+ const q=$("#search").value.toLowerCase(),co=$("#country").value,sort=$("#sort").value;
+ let d=channels.filter(c=>{
+  const cs=codes(c);
+  const ok=region==="all"||(region==="favorites"&&favs.includes(c.key))||(region==="recent"&&recents.includes(c.key))||(region==="latam"&&cs.some(x=>latam.includes(x)))||(region==="europe"&&cs.some(x=>europe.includes(x)));
+  return ok&&(!co||cs.includes(co))&&(!hdOnly||c.hd)&&(c.name+" "+c.group+" "+cs.map(x=>countrySources[x]||x).join(" ")).toLowerCase().includes(q);
+ });
+ const cn=c=>countrySources[codes(c)[0]]||"zzz";
+ if(region==="recent")d.sort((a,b)=>recents.indexOf(a.key)-recents.indexOf(b.key));
+ else if(sort==="region")d.sort((a,b)=>RO[a.reg]-RO[b.reg]||cn(a).localeCompare(cn(b))||a.name.localeCompare(b.name));
+ else if(sort==="plays")d.sort((a,b)=>(plays[b.key]||0)-(plays[a.key]||0)||a.name.localeCompare(b.name));
+ else if(sort==="az")d.sort((a,b)=>a.name.localeCompare(b.name));
+ else if(sort==="country")d.sort((a,b)=>cn(a).localeCompare(cn(b))||a.name.localeCompare(b.name));
+ else if(sort==="hd")d.sort((a,b)=>b.hd-a.hd||a.name.localeCompare(b.name));
+ else if(sort==="score")d.sort((a,b)=>(b.score||0)-(a.score||0)||a.name.localeCompare(b.name));
+ else d.sort((a,b)=>b.urls.length-a.urls.length||a.name.localeCompare(b.name));
+ return d;
+}
+function addTilt(el){
+ if(reduce)return;
+ el.addEventListener("pointermove",e=>{const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+  el.classList.add("tilt");el.style.setProperty("--rx",((.5-y)*10)+"deg");el.style.setProperty("--ry",((x-.5)*12)+"deg");el.style.setProperty("--mx",x*100+"%");el.style.setProperty("--my",y*100+"%")});
+ el.addEventListener("pointerleave",()=>{el.classList.remove("tilt");el.style.removeProperty("--rx");el.style.removeProperty("--ry")});
+}
+function toggleFav(c){
+ favs=favs.includes(c.key)?favs.filter(x=>x!==c.key):[...favs,c.key];store.set("lmax20-favs",favs);kick=1;
+ toast(favs.includes(c.key)?"★ Agregado a favoritos":"Quitado de favoritos");updateFavBtn();
+}
+function card(c,i){
+ const el=document.createElement("div");el.className="card"+(c.logo?"":" nolead")+(current&&current.key===c.key?" playing":"")+(down.has(c.key)?" down":"");
+ el.tabIndex=0;el.dataset.key=c.key;el.style.setProperty("--d",Math.min(i%PAGE,24)*25+"ms");
+ if(c.logo){const im=document.createElement("img");im.loading="lazy";im.alt="";im.src=c.logo;im.onerror=()=>{im.remove();el.classList.add("nolead")};el.append(im)}
+ const b=document.createElement("strong");b.textContent=c.name;
+ if(c.hd){const h=document.createElement("span");h.className="badge";h.textContent="HD";b.append(h)}
+ if(down.has(c.key)){const h=document.createElement("span");h.className="badge r";h.textContent="caído";b.append(h)}
+ const p=document.createElement("p");p.className="muted";p.textContent=(codes(c).map(x=>countrySources[x]||x).join(", ")||"País sin identificar")+" · "+c.urls.length+(c.urls.length>1?" señales":" señal");
+ const f=document.createElement("span");f.className="tag";f.textContent="▶ Reproducir";
+ const s=document.createElement("button");s.className="star"+(favs.includes(c.key)?" on":"");s.textContent="★";s.setAttribute("aria-label","Favorito");
+ s.onclick=e=>{e.stopPropagation();toggleFav(c);s.classList.toggle("on");if(region==="favorites")render()};
+ el.append(s,b,p,f);el.onclick=()=>play(c);el.onkeydown=e=>{if(e.key==="Enter")play(c)};addTilt(el);return el;
+}
+function render(){
+ view=filtered();shown=0;$("#channels").replaceChildren();more();
+ $("#count").textContent=view.length+" canales (señales alternativas agrupadas por canal).";
+}
+function more(){
+ const box=$("#channels");view.slice(shown,shown+PAGE).forEach((c,i)=>{const pv=view[shown+i-1];if($("#sort").value==="region"&&(!pv||pv.reg!==c.reg)){const h=document.createElement("h3");h.className="sec";h.textContent=REGN[c.reg];box.append(h)}box.append(card(c,shown+i))});shown+=PAGE;$("#more").hidden=shown>=view.length;
+}
+
+/* ---------- reproductor + HLS robusto ---------- */
+function updateFavBtn(){const on=current&&favs.includes(current.key);$("#bFav").textContent=(on?"★ En favoritos":"☆ Favorito");$("#bFav").classList.toggle("active",!!on)}
+function clearQualityBar(){const q=$("#qualityBar");q.classList.remove("show");q.replaceChildren()}
+function showLevels(levels){
+  const q=$("#qualityBar");q.replaceChildren();
+  if(!levels||levels.length<2){q.classList.remove("show");return}
+  q.classList.add("show");
+  const auto=document.createElement("button");auto.textContent="Auto";auto.className="active";
+  auto.onclick=()=>{if(hls)hls.currentLevel=-1;q.querySelectorAll("button").forEach(b=>b.classList.remove("active"));auto.classList.add("active")};
+  q.append(auto);
+  levels.forEach((lv,i)=>{
+    const h=lv.height||0;
+    const label=h>=1000?"1080p":h>=700?"720p":h>=400?"480p":(h||"?")+"p";
+    const b=document.createElement("button");b.textContent=label;
+    b.onclick=()=>{if(hls)hls.currentLevel=i;q.querySelectorAll("button").forEach(x=>x.classList.remove("active"));b.classList.add("active")};
+    q.append(b);
+  });
+}
+function createHls(){
+  return new Hls({
+    enableWorker:true,
+    lowLatencyMode:false,
+    maxBufferLength:30,
+    manifestLoadingMaxRetry:4,
+    levelLoadingMaxRetry:4,
+    fragLoadingMaxRetry:4,
+    manifestLoadingRetryDelay:800,
+    levelLoadingRetryDelay:800
+  });
+}
+function attachHlsHandlers(instance){
+  instance.on(Hls.Events.MANIFEST_PARSED,(e,data)=>{
+    showLevels(data.levels||[]);
+    mediaRecoverFails=0;
+  });
+  instance.on(Hls.Events.ERROR,(e,d)=>{
+    if(!d.fatal){
+      // non-fatal: dejar que hls.js reintente
+      return;
+    }
+    const details=d.details||"";
+    if(d.type===Hls.ErrorTypes.NETWORK_ERROR){
+      if(details===Hls.ErrorDetails.MANIFEST_LOAD_ERROR||details===Hls.ErrorDetails.MANIFEST_LOAD_TIMEOUT||details===Hls.ErrorDetails.MANIFEST_PARSING_ERROR){
+        // master/media roto → siguiente señal
+        fail();
+      }else{
+        try{instance.startLoad()}catch{fail()}
+      }
+    }else if(d.type===Hls.ErrorTypes.MEDIA_ERROR){
+      mediaRecoverFails++;
+      if(mediaRecoverFails<=2){
+        try{instance.recoverMediaError()}catch{recreateHls()}
+      }else{
+        recreateHls();
+      }
+    }else{
+      fail();
+    }
+  });
+}
+function recreateHls(){
+  if(!current)return;
+  const v=$("#player");
+  if(hls){try{hls.destroy()}catch{}hls=null}
+  mediaRecoverFails=0;
+  hls=createHls();
+  attachHlsHandlers(hls);
+  hls.loadSource(current.urls[urlIdx]);
+  hls.attachMedia(v);
+  v.play().catch(()=>{});
+}
+function bestStartIdx(c){
+  // ya ordenado por score en build()
+  for(let i=0;i<c.urls.length;i++){
+    const h=health[c.urls[i]];
+    if(!h||h[0]!==0)return i;
+  }
+  return 0;
+}
+function scheduleHdFallback(c,idx){
+  clearTimeout(fallbackTimer);
+  if(!set.preferHd)return;
+  if(!isHD(c.urls[idx])&&!c.hd)return;
+  // si arrancamos en HD, programar caída a SD a los 10s si no hay progreso
+  startPlayTs=Date.now();
+  fallbackTimer=setTimeout(()=>{
+    if(!current||current.key!==c.key)return;
+    if(urlIdx!==idx)return;
+    const v=$("#player");
+    // si aún no hay readyState decente o currentTime sigue en 0 → bajar
+    if(v.readyState<2||v.currentTime<0.5){
+      // buscar siguiente señal no-HD
+      for(let i=idx+1;i<c.urls.length;i++){
+        if(!isHD(c.urls[i])){
+          toast("Cambiando a calidad estándar");
+          play(c,i);
+          return;
+        }
+      }
+      // si no hay SD, probar siguiente igual
+      if(idx+1<c.urls.length){
+        toast("Cambiando a señal alternativa");
+        play(c,idx+1);
+      }
+    }
+  },10000);
+}
+function play(c,idx=null){
+  if(idx===null)idx=bestStartIdx(c);
+  clearTimeout(fallbackTimer);
+  current=c;urlIdx=idx;const v=$("#player");
+  if(hls){try{hls.destroy()}catch{}hls=null}
+  v.pause();v.removeAttribute("src");v.load();
+  clearQualityBar();
+  document.querySelectorAll(".card.playing").forEach(x=>x.classList.remove("playing"));
+  document.querySelectorAll(".card").forEach(x=>{if(x.dataset.key===c.key)x.classList.add("playing")});
+  const l=$("#playing");l.onclick=null;l.style.cursor="";l.replaceChildren();const dot=document.createElement("span");dot.className="live";
+  const sigLabel=c.urls.length>1?(" · señal "+(idx+1)+"/"+c.urls.length):"";
+  const hdLabel=isHD(c.urls[idx])||c.hd?" · HD":"";
+  l.append(dot,c.name+sigLabel+hdLabel);
+  document.title=c.name+" · LMAX";
+  playing=true;kick=1;updateFavBtn();
+  plays[c.key]=(plays[c.key]||0)+1;store.set("lmax20-plays",plays);
+  recents=[c.key,...recents.filter(x=>x!==c.key)].slice(0,20);store.set("lmax20-rec",recents);store.set("lmax20-last",c.key);
+  if(!reduce)v.scrollIntoView({behavior:"smooth",block:"center"});
+  const url=c.urls[idx];
+  mediaRecoverFails=0;
+  if(/\.m3u8(?:$|\?)/i.test(url)&&window.Hls&&Hls.isSupported()){
+    hls=createHls();
+    attachHlsHandlers(hls);
+    hls.loadSource(url);
+    hls.attachMedia(v);
+  }else{
+    v.src=url;
+  }
+  v.play().catch(()=>{});
+  scheduleHdFallback(c,idx);
+}
+function fail(){
+  if(current){health[current.urls[urlIdx]]=[0,Date.now()];store.set("lmax20-health",health)}
+  if(!current)return;
+  clearTimeout(fallbackTimer);
+  if(urlIdx+1<current.urls.length){
+    toast("Señal caída, probando alternativa "+(urlIdx+2)+"/"+current.urls.length);
+    play(current,urlIdx+1);
+  }else{
+    current.urls.forEach(u=>health[u]=[0,Date.now()]);
+    store.set("lmax20-health",health);
+    down.add(current.key);playing=false;
+    $("#playing").textContent=current.name+": ninguna señal responde ahora.";
+    toast("Canal sin señal");
+    clearQualityBar();
+    document.querySelectorAll(".card").forEach(x=>{if(x.dataset.key===current.key)x.classList.add("down")});
+  }
+}
+function step(d){if(!view.length)return;const i=view.findIndex(c=>current&&c.key===current.key);play(view[(i+d+view.length)%view.length]);}
+$("#player").addEventListener("error",fail);
+$("#player").addEventListener("pause",()=>playing=false);$("#player").addEventListener("play",()=>playing=true);
+$("#bPrev").onclick=()=>step(-1);$("#bNext").onclick=()=>step(1);
+$("#bFav").onclick=()=>current?toggleFav(current):toast("Elegí un canal primero");
+$("#bRetry").onclick=()=>{if(!current)return;play(current,(urlIdx+1)%current.urls.length)};
+$("#bPip").onclick=async()=>{try{await $("#player").requestPictureInPicture()}catch{toast("Imagen en imagen no disponible")}};
+$("#bTheater").onclick=()=>{document.body.classList.toggle("theater");$("#bTheater").classList.toggle("active")};
+$("#bCopy").onclick=async()=>{if(!current)return;try{await navigator.clipboard.writeText(current.urls[urlIdx]);toast("Señal copiada: pegala en VLC")}catch{toast("No se pudo copiar")}};
+$("#bFx").onclick=()=>{fx=!fx;store.set("lmax20-fx",fx);$("#bFx").classList.toggle("active",fx);window.sceneResize&&window.sceneResize();toast(fx?"Efectos 3D completos":"Modo ahorro de batería")};
+$("#bFx").classList.toggle("active",fx);
+$("#bExport").onclick=()=>{
+ const l=channels.filter(c=>favs.includes(c.key));if(!l.length)return toast("Todavía no tenés favoritos");
+ const t="#EXTM3U\n"+l.map(c=>'#EXTINF:-1 tvg-logo="'+c.logo+'" group-title="Favoritos",'+c.name+"\n"+c.urls[0]).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"audio/x-mpegurl"}));a.download="lmax-favoritos.m3u";a.click();toast("Favoritos exportados");
+};
+$("#hdOnly").onclick=e=>{hdOnly=!hdOnly;e.target.classList.toggle("active",hdOnly);render()};
+$("#more").onclick=more;
+const debouncedRender=debounce(render,180);
+$("#search").oninput=debouncedRender;$("#country").onchange=render;$("#sort").onchange=render;$("#refresh").onclick=load;
+document.querySelectorAll("[data-region]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("[data-region]").forEach(x=>x.classList.remove("active"));b.classList.add("active");region=b.dataset.region;store.set("lmax20-region",region);
+ tint={all:0x1d8a63,latam:0xc98a1d,europe:0x4a7be0,favorites:0xd64a7a,recent:0x8a5be0}[region];render()});
+
+/* ---------- atajos ---------- */
+addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(/INPUT|SELECT/.test(e.target.tagName)){if(e.key==="Escape")e.target.blur();return}
+ const k=e.key.toLowerCase();
+ if(k==="/"){e.preventDefault();$("#search").focus()}
+ else if(k==="f")$("#bFav").click();else if(k==="t")$("#bTheater").click();else if(k==="r")$("#bRetry").click();
+ else if(k==="n"||e.key==="ArrowRight")step(1);else if(k==="p"||e.key==="ArrowLeft")step(-1);
+ else if(k==="l"){const v=$("#player");document.fullscreenElement?document.exitFullscreen():v.requestFullscreen&&v.requestFullscreen()}
+ else if(k==="x")$("#bBan").click();
+ else if(k==="m"){const v=$("#player");v.muted=!v.muted;toast(v.muted?"Silenciado":"Sonido activado")}
+ else if(e.key==="?")toast("/ buscar · F favorito · N/P canal · R otra señal · T teatro · M mute · L pantalla completa · X descartar");
+});
+
+function staticCards(id,names,cls,sub){
+ const box=$(id);names.forEach((n,i)=>{const d=document.createElement("div");d.className="card nolead "+cls;d.style.setProperty("--d",i*40+"ms");
+  const s=document.createElement("strong");s.textContent=n;const p=document.createElement("p");p.className="muted";p.textContent=sub;d.append(s,p);addTilt(d);box.append(d)})
+}
+staticCards("#leagues",["Liga Profesional Argentina","Brasileirão","Liga Uruguaya","Primera División de Chile","Liga BetPlay Colombia","Liga MX","LaLiga","Premier League","Bundesliga","Serie A","Ligue 1","Primeira Liga","Champions League","Europa League"],"","Competición destacada");
+
+/* ---------- curación, verificación, países, partidos ---------- */
+const RO={latam:0,europe:1,other:2},REGN={latam:"Latinoamérica",europe:"Europa · los más populares",other:"Otros canales populares"};
+const EUPOP=/sky sport|bt sport|tnt sport|bein|dazn|eleven|movistar|laliga|teledeporte|sport ?tv|canal\+|rmc sport|ziggo|espn|eurosport|rai sport|sportdigital|premier sports|champions/i;
+const LATB=/tyc|espn|fox sport|directv|dsports|win sport|gol ?tv|tnt sport|claro sport|sportv|premiere|dazn|vtv|deporte/i;
+function keep(c){const z=codes(c);if(z.some(x=>latam.includes(x)))return true;if(z.some(x=>europe.includes(x)))return EUPOP.test(c.name);return !z.length&&LATB.test(c.name)}
+function applyHealth(){channels=(set.hide?channelsAll.map(c=>({...c,urls:c.urls.filter(u=>!(health[u]&&health[u][0]===0))})).filter(c=>c.urls.length):channelsAll).filter(c=>!ban.includes(c.key))}
+function setHc(t){$("#hcMini").textContent=t;$("#hc").textContent=t}
+
+/* Concurrencia limitada a 5 */
+const MAX_CONCURRENT=5;
+let hcRun=false,hcStop=false;
+async function verify(){
+ if(hcRun){hcStop=true;return}
+ const now=Date.now(),TTL=6*36e5,todo=[],seen=new Set();
+ [...channelsAll].sort((a,b)=>RO[a.reg]-RO[b.reg]).forEach(c=>c.urls.forEach(u=>{const h=health[u];if(!seen.has(u)&&(!h||now-h[1]>TTL)){seen.add(u);todo.push(u)}}));
+ if(!todo.length)return setHc("Señales verificadas hace menos de 6 h.");
+ hcRun=true;hcStop=false;$("#bVerify").textContent="■ Detener";
+ let done=0,ok=0,dead=0,abort=false;
+ async function worker(){
+  while(todo.length&&!hcStop&&!abort){
+   const u=todo.shift();let r;
+   try{
+     const pr=async()=>(await(await fetch("/check?u="+encodeURIComponent(u))).json()).ok?1:0;
+     r=await pr();
+     if(!r)r=await pr(); // un reintento rápido
+   }catch{abort=true;break}
+   health[u]=[r,Date.now()];done++;r?ok++:dead++;
+   if(done%15===0){setHc("Verificando… "+done+"/"+ (done+todo.length) +" · activas "+ok+" · caídas "+dead);if(done%80===0)store.set("lmax20-health",health)}
+  }
+ }
+ await Promise.all(Array.from({length:MAX_CONCURRENT},worker));
+ hcRun=false;$("#bVerify").textContent="✔ Verificar señales";store.set("lmax20-health",health);
+ setHc(abort?"Abrí la app con el servidor local (python lmax_football_v20.py) para verificar.":"Verificación: "+ok+" activas, "+dead+" caídas"+(hcStop?" (detenida)":""));
+ build();drawSources();render();
+}
+$("#bVerify").onclick=verify;$("#sVerify").onclick=verify;
+function drawSet(){
+ [["sHide","Ocultar canales caídos",set.hide],["sAuto","Verificar al abrir",set.auto],["sPreferHd","Preferir HD",set.preferHd]].forEach(([i,t,v])=>{$("#"+i).textContent=t+": "+(v?"sí":"no");$("#"+i).classList.toggle("active",!!v)});
+}
+function saveSet(){store.set("lmax20-set",set);drawSet()}
+$("#sHide").onclick=()=>{set.hide=set.hide?0:1;saveSet();build();render()};
+$("#sAuto").onclick=()=>{set.auto=set.auto?0:1;saveSet()};
+$("#sPreferHd").onclick=()=>{set.preferHd=set.preferHd?0:1;saveSet();build();render();toast(set.preferHd?"Señales HD primero":"Orden original de señales")};
+$("#sClear").onclick=()=>{health={};store.set("lmax20-health",health);build();render();toast("Verificaciones borradas")};
+$("#sBackup").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({favs,recents,teams,set,ban,plays})],{type:"application/json"}));a.download="lmax-copia.json";a.click()};
+$("#sRestore").onclick=()=>$("#sFile").click();
+$("#sFile").onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());favs=d.favs||[];recents=d.recents||[];teams=d.teams||[];set=Object.assign(set,d.set||{});ban=d.ban||[];plays=d.plays||{};store.set("lmax20-favs",favs);store.set("lmax20-rec",recents);store.set("lmax20-teams",teams);store.set("lmax20-ban",ban);store.set("lmax20-plays",plays);saveSet();build();render();toast("Copia restaurada")}catch{toast("Archivo no válido")}};
+$("#sNotif").onclick=async()=>{if(!("Notification" in window))return toast("Tu navegador no soporta avisos");toast((await Notification.requestPermission())==="granted"?"Avisos activados":"Avisos bloqueados")};
+
+const flag=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
+function openCountry(code){region="all";document.querySelectorAll("[data-region]").forEach(x=>x.classList.toggle("active",x.dataset.region==="all"));$("#search").value="";$("#country").value=code&&[...$("#country").options].some(o=>o.value===code)?code:"";go("channels");render()}
+
+/* ---------- Matching inteligente con alias + normalización ---------- */
+const TEAM_ALIASES={
+  "river":["river plate","millonarios","gallinas","el mas grande"],
+  "boca":["boca juniors","xeneize","la mitad mas uno"],
+  "racing":["racing club","la academia"],
+  "independiente":["el rojo","independiente avellaneda"],
+  "san lorenzo":["el ciclon","san lorenzo de almagro"],
+  "huracan":["el globo"],
+  "velez":["velez sarsfield","el fortin"],
+  "estudiantes":["estudiantes de la plata","el pincha"],
+  "gimnasia":["gimnasia y esgrima","el lobo"],
+  "newells":["newells old boys","la lepra"],
+  "rosario central":["central","el canalla"],
+  "talleress":["talleres de cordoba","la t"],
+  "belgrano":["el pirata"],
+  "colon":["colon de santa fe","el sabalero"],
+  "union":["union de santa fe","el tatengue"],
+  "argentinos":["argentinos juniors","el bicho"],
+  "lanus":["el granate"],
+  "banfield":["el taladro"],
+  "defensa":["defensa y justicia","el halcon"],
+  "godoy cruz":["el tomba"],
+  "atletico tucuman":["el decano"],
+  "flamengo":["mengao","flamengo rj"],
+  "palmeiras":["verdao","palmeiras sp"],
+  "corinthians":["timao"],
+  "sao paulo":["tricolor paulista","sao paulo fc"],
+  "santos":["peixe"],
+  "gremio":["imortal tricolor"],
+  "internacional":["colorado","inter rs"],
+  "atletico mineiro":["galo","atletico mg"],
+  "cruzeiro":["raposa"],
+  "fluminense":["flu","tricolor carioca"],
+  "botafogo":["fogao"],
+  "vasco":["vasco da gama","gigante da colina"],
+  "real madrid":["madrid","merengues","blancos"],
+  "barcelona":["barca","culers"],
+  "atletico madrid":["atleti","colchoneros"],
+  "sevilla":["sevilla fc"],
+  "manchester city":["city","citizens"],
+  "manchester united":["united","red devils","man utd"],
+  "liverpool":["reds"],
+  "chelsea":["blues"],
+  "arsenal":["gunners"],
+  "tottenham":["spurs"],
+  "juventus":["juve","bianconeri"],
+  "inter":["inter milan","nerazzurri"],
+  "milan":["ac milan","rossoneri"],
+  "napoli":["partenopei"],
+  "roma":["as roma","giallorossi"],
+  "bayern":["bayern munich","bayern munchen"],
+  "dortmund":["bvb","borussia dortmund"],
+  "psg":["paris saint germain","paris sg"],
+  "benfica":["sl benfica","as aguias"],
+  "porto":["fc porto","dragoes"],
+  "sporting":["sporting cp","leoes"]
+};
+function expandTerms(name){
+  const n=normTxt(name);
+  const terms=new Set([n]);
+  // agregar palabras individuales largas
+  n.split(" ").filter(w=>w.length>2).forEach(w=>terms.add(w));
+  // alias
+  for(const [canon,aliases] of Object.entries(TEAM_ALIASES)){
+    if(n.includes(canon)||aliases.some(a=>n.includes(normTxt(a)))){
+      terms.add(canon);
+      aliases.forEach(a=>terms.add(normTxt(a)));
+    }
+  }
+  return [...terms];
+}
+function openForTeams(home,away,cc,league,kickoff){
+  const termsH=expandTerms(home), termsA=expandTerms(away);
+  const allTerms=[...termsH,...termsA];
+  const scored=channels.map(c=>{
+    const n=normTxt(c.name);
+    let score=0;
+    allTerms.forEach(t=>{
+      if(t.length<3)return;
+      if(n.includes(t))score+= t.split(" ").length>1 ? 6 : 3;
+    });
+    // bonus si el canal menciona la liga
+    if(league&&normTxt(c.name+" "+c.group).includes(normTxt(league).split(" ")[0]))score+=2;
+    return {c,score};
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score || a.c.name.localeCompare(b.c.name));
+
+  if(scored.length){
+    go("channels");
+    region="all";
+    document.querySelectorAll("[data-region]").forEach(x=>x.classList.toggle("active",x.dataset.region==="all"));
+    // poner en el buscador la mejor coincidencia corta
+    const best=scored[0].c.name.split(/[\s\-(]/)[0];
+    $("#search").value=best;
+    render();
+    toast(scored.length+" canal(es) posible(s) para "+home+" / "+away);
+    if(scored[0].score>=5)setTimeout(()=>play(scored[0].c),350);
+  }else{
+    openCountry(cc==="*"?"":cc);
+  }
+}
+function drawCountries(){
+ const box=$("#countryGrid");box.replaceChildren();
+ [["Latinoamérica",latam],["Europa",europe]].forEach(([t,list])=>{
+  const h=document.createElement("h3");h.className="sec";h.textContent=t;box.append(h);
+  list.forEach((code,i)=>{const n=channels.filter(c=>codes(c).includes(code)).length;
+   const el=document.createElement("div");el.className="card nolead"+(n?"":" down");el.style.setProperty("--d",i*25+"ms");
+   const s=document.createElement("strong");s.textContent=flag(code)+" "+(countrySources[code]||code);
+   const p=document.createElement("p");p.className="muted";p.textContent=n+(n===1?" canal":" canales");
+   el.append(s,p);if(n){el.onclick=()=>openCountry(code);addTilt(el)}box.append(el)})});
+}
+
+const ESPN="https://site.api.espn.com/apis/site/v2/sports/soccer/",TSDB="https://www.thesportsdb.com/api/v1/json/3/eventsday.php?s=Soccer&d=";
+const LG=[["arg.1","Liga Profesional","AR"],["bra.1","Brasileirão","BR"],["mex.1","Liga MX","MX"],["col.1","Liga BetPlay","CO"],["chi.1","Primera Chile","CL"],["uru.1","Liga Uruguaya","UY"],["conmebol.libertadores","Copa Libertadores","*"],["conmebol.sudamericana","Copa Sudamericana","*"],["eng.1","Premier League","GB"],["esp.1","LaLiga","ES"],["ger.1","Bundesliga","DE"],["ita.1","Serie A","IT"],["fra.1","Ligue 1","FR"],["por.1","Primeira Liga","PT"],["uefa.champions","Champions League","*"],["uefa.europa","Europa League","*"]];
+let matches=[],dayIdx=0,mFavOnly=false,mBusy=false;const reminders=new Set();
+const ymd=d=>d.toLocaleDateString("en-CA");
+const days=[...Array(8)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d});
+async function fromEspn(){
+ const a=ymd(days[0]).replace(/-/g,""),b=ymd(days[7]).replace(/-/g,"");
+ return (await Promise.all(LG.map(l=>getJson(ESPN+l[0]+"/scoreboard?dates="+a+"-"+b+"&limit=300").then(j=>(j.events||[]).map(ev=>{
+  const c=(ev.competitions||[])[0]||{},cp=c.competitors||[],H=cp.find(x=>x.homeAway==="home")||{},A=cp.find(x=>x.homeAway==="away")||{},st=(ev.status||{}).type||{};
+  return{t:new Date(ev.date),lg:l[1],cc:l[2],h:(H.team||{}).displayName||"?",a:(A.team||{}).displayName||"?",hs:H.score,as:A.score,state:st.state||"pre",det:st.shortDetail||""}
+ })).catch(()=>[])))).flat();
+}
+async function fromTsdb(){
+ const ts=s=>new Date(/Z|\+/.test(s)?s:s+"Z");
+ return (await Promise.all(days.map(d=>getJson(TSDB+ymd(d)).then(j=>(j.events||[]).map(e=>{const st=e.strStatus||"";
+  return{t:ts(e.strTimestamp||(e.dateEvent+"T"+(e.strTime||"00:00:00"))),lg:e.strLeague||"Fútbol",cc:"*",h:e.strHomeTeam||"?",a:e.strAwayTeam||"?",hs:e.intHomeScore,as:e.intAwayScore,state:/Finished|FT|AET|PEN/.test(st)?"post":(!st||/Not Started|NS/.test(st))?"pre":"in",det:st}
+ })).catch(()=>[])))).flat();
+}
+async function loadMatches(){
+ if(mBusy)return;mBusy=true;$("#mInfo").textContent="Buscando partidos…";
+ let m=await fromEspn(),src="ESPN";
+ if(!m.length){m=await fromTsdb();src="TheSportsDB"}
+ matches=m.filter(x=>x.t>=days[0]).sort((a,b)=>a.t-b.t);
+ $("#mInfo").textContent=matches.length?"Datos: "+src+" · actualizado "+new Date().toLocaleTimeString():"No se pudieron cargar partidos. Revisá tu conexión.";
+ {const sl=$("#mLg"),cv=sl.value;sl.replaceChildren(new Option("Todas las ligas",""));[...new Set(matches.map(m=>m.lg))].sort().forEach(l=>sl.add(new Option(l,l)));sl.value=cv}
+ mBusy=false;drawDays();drawMatches();
+}
+function drawDays(){
+ const box=$("#days");box.replaceChildren();
+ days.forEach((d,i)=>{const b=document.createElement("button");b.className="chip"+(i===dayIdx?" on":"");
+  b.textContent=i===0?"Hoy":i===1?"Mañana":d.toLocaleDateString("es",{weekday:"short",day:"numeric"});
+  const sm=document.createElement("small");sm.textContent=matches.filter(m=>ymd(m.t)===ymd(d)).length;b.append(sm);
+  b.onclick=()=>{dayIdx=i;drawDays();drawMatches()};box.append(b)});
+}
+const mine=n=>teams.includes(n.toLowerCase());
+function remind(m,btn){
+ const ms=m.t-Date.now()-6e5;if(ms<0)return toast("Empieza en menos de 10 minutos");
+ reminders.add(m.t+m.h);btn.textContent="⏰ Aviso listo";
+ setTimeout(()=>{const t=m.h+" vs "+m.a+" empieza en 10 minutos";toast(t);if("Notification" in window&&Notification.permission==="granted")new Notification("LMAX FOOTBALL",{body:t})},ms);
+ toast("Te aviso 10 min antes (con esta pestaña abierta)");
+}
+function drawMatches(){
+ const box=$("#matches");box.replaceChildren();
+ const q=$("#mq").value.toLowerCase(),d=days[dayIdx];
+ const list=matches.filter(m=>ymd(m.t)===ymd(d)&&(m.h+" "+m.a+" "+m.lg).toLowerCase().includes(q)&&(!mFavOnly||mine(m.h)||mine(m.a))&&(!mLiveOnly||m.state==="in")&&(!$("#mLg").value||m.lg===$("#mLg").value));
+ if(!list.length){const p=document.createElement("p");p.className="muted";p.textContent="No hay partidos para este día con esos filtros.";box.append(p);return}
+ let lg="";
+ list.forEach((m,i)=>{
+  if(m.lg!==lg){lg=m.lg;const h=document.createElement("h3");h.className="sec";h.textContent=lg;box.append(h)}
+  const r=document.createElement("div");r.className="match panel"+(m.state==="in"?" liveM":"")+(mine(m.h)||mine(m.a)?" mine":"");r.style.setProperty("--d",Math.min(i,20)*30+"ms");
+  const w=document.createElement("span"),mins=Math.round((m.t-Date.now())/6e4);w.className="when";
+  w.textContent=m.state==="in"?"EN VIVO "+m.det:m.state==="post"?"Final":(mins>0&&mins<180?"en "+mins+" min":m.t.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}));
+  const team=n=>{const b=document.createElement("button");b.className="team"+(mine(n)?" on":"");b.textContent=(mine(n)?"★ ":"")+n;
+   b.onclick=()=>{const k=n.toLowerCase();teams=teams.includes(k)?teams.filter(x=>x!==k):[...teams,k];store.set("lmax20-teams",teams);toast(teams.includes(k)?"Siguiendo a "+n:"Dejaste de seguir a "+n);drawMatches()};return b};
+  const sc=document.createElement("b");sc.textContent=m.state==="pre"?"vs":(m.hs??"-")+" - "+(m.as??"-");
+  const tv=document.createElement("button");tv.textContent="📺 Canales";tv.onclick=()=>openForTeams(m.h,m.a,m.cc,m.lg,m.t);
+  const rm=document.createElement("button");rm.textContent=reminders.has(m.t+m.h)?"⏰ Aviso listo":"⏰ Avisarme";rm.disabled=m.state!=="pre";rm.onclick=()=>remind(m,rm);
+  r.append(w,team(m.h),sc,team(m.a),tv,rm);box.append(r)});
+}
+function go(v){
+ document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
+ document.querySelectorAll("[data-go]").forEach(b=>b.classList.toggle("active",b.dataset.go===v));
+ if(v==="settings")drawStats();if(v==="countries")drawCountries();if(v==="matches"&&!matches.length)loadMatches();scrollTo({top:0});
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+const debouncedMatches=debounce(drawMatches,180);
+$("#mq").oninput=debouncedMatches;$("#mFav").onclick=e=>{mFavOnly=!mFavOnly;e.target.classList.toggle("active",mFavOnly);drawMatches()};
+setInterval(()=>{if(!document.querySelector('[data-view="matches"]').hidden)loadMatches()},120000);
+drawSet();
+
+/* ---------- premium + resto ---------- */
+[["ESPN","https://www.espn.com"],["TNT Sports","https://www.tntsports.com"],["FOX Sports","https://www.foxsports.com"],["DirecTV Sports","https://www.directv.com.ar"],["DAZN","https://www.dazn.com"],["beIN Sports","https://www.beinsports.com"],["Sky Sports","https://www.skysports.com"],["Canal+ Sport","https://www.canalplus.com"],["Movistar Plus+","https://www.movistarplus.es"],["GolTV",""]].forEach(([n,u],i)=>{
+ const d=document.createElement(u?"a":"div");d.className="card nolead premium";d.style.setProperty("--d",i*40+"ms");
+ if(u){d.href=u;d.target="_blank";d.rel="noopener noreferrer"}
+ const st=document.createElement("strong");st.textContent=n;const pp=document.createElement("p");pp.className="muted";pp.textContent=u?"Servicio de pago · abrir sitio oficial":"Servicio de pago · consultá a tu operador";
+ d.append(st,pp);addTilt(d);$("#premium").append(d)});
+$("#bBan").onclick=()=>{if(!current)return toast("Elegí un canal primero");const n=current.name;ban.push(current.key);store.set("lmax20-ban",ban);
+ $("#player").pause();if(hls){try{hls.destroy()}catch{}hls=null}current=null;playing=false;$("#playing").textContent="Descartado: "+n+" (se restaura en Ajustes).";clearQualityBar();build();render();toast("Canal descartado")};
+const pv=$("#player");pv.volume=store.get("lmax20-vol",1);pv.muted=store.get("lmax20-mute",false);
+pv.addEventListener("volumechange",()=>{store.set("lmax20-vol",pv.volume);store.set("lmax20-mute",pv.muted)});
+new IntersectionObserver(([e])=>{const st=$(".stage");
+ if(!e.isIntersecting&&current&&!document.body.classList.contains("theater")){if(!st.classList.contains("mini")){st.style.minHeight=st.offsetHeight+"px";st.classList.add("mini")}}
+ else{st.classList.remove("mini");st.style.minHeight=""}}).observe($(".stage"));
+$("#mLive").onclick=e=>{mLiveOnly=!mLiveOnly;e.target.classList.toggle("active",mLiveOnly);drawMatches()};$("#mLg").onchange=drawMatches;
+$("#mIcs").onclick=()=>{
+ const l=matches.filter(m=>m.state==="pre"&&(mine(m.h)||mine(m.a)));if(!l.length)return toast("Seguí un equipo tocando su nombre en Partidos");
+ const f=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+ const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//LMAX//ES"].concat(...l.map(m=>["BEGIN:VEVENT","UID:"+f(m.t)+m.h.replace(/\W/g,"")+"@lmax","DTSTAMP:"+f(new Date()),"DTSTART:"+f(m.t),"DTEND:"+f(new Date(+m.t+72e5)),"SUMMARY:"+m.h+" vs "+m.a,"DESCRIPTION:"+m.lg,"END:VEVENT"]),["END:VCALENDAR"]).join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));a.download="lmax-partidos.ics";a.click();toast("Calendario exportado: "+l.length+" partidos");
+};
+function drawStats(){
+ const sg=channelsAll.reduce((a,c)=>a+c.urls.length,0),dead=Object.values(health).filter(h=>h[0]===0).length,pl=Object.values(plays).reduce((a,b)=>a+b,0);
+ $("#stats").textContent=channelsAll.length+" canales · "+sg+" señales · "+dead+" caídas conocidas · "+ban.length+" descartados · "+pl+" reproducciones tuyas";
+ $("#sUnban").textContent="Restaurar descartados ("+ban.length+")";
+}
+$("#sUnban").onclick=()=>{ban=[];store.set("lmax20-ban",ban);build();render();drawStats();toast("Canales restaurados")};
+$("#sClearRec").onclick=()=>{recents=[];store.set("lmax20-rec",recents);render();toast("Recientes borrados")};
+const applyCompact=()=>{document.body.classList.toggle("compact",!!set.compact);$("#sCompact").textContent="Vista compacta: "+(set.compact?"sí":"no");$("#sCompact").classList.toggle("active",!!set.compact)};
+$("#sCompact").onclick=()=>{set.compact=set.compact?0:1;saveSet();applyCompact()};applyCompact();
+const ACC=["#ffc94a","#3ddc97","#5aa9ff","#ff6fa8"];
+function setAcc(c){document.documentElement.style.setProperty("--amber",c);store.set("lmax20-acc",c)}
+ACC.forEach(c=>{const b=document.createElement("button");b.style.cssText="width:34px;height:34px;padding:0;background:"+c;b.setAttribute("aria-label","Color "+c);b.onclick=()=>setAcc(c);$("#accents").append(b)});
+setAcc(store.get("lmax20-acc",ACC[0]));
+document.querySelectorAll("[data-region]").forEach(b=>b.classList.toggle("active",b.dataset.region===region));
+load();setInterval(load,900000);go("matches");
+</script></body></html>
