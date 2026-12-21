@@ -7,7 +7,7 @@
 body{margin:0;background:var(--night);color:var(--chalk);font:15px/1.5 Figtree,Arial,sans-serif}
 #scene{position:fixed;inset:0;width:100%;height:100%;z-index:0}
 header,main{position:relative;z-index:1}
-header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 5%;background:rgba(6,11,16,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5;flex-wrap:wrap}
+header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 5%;background:rgba(6,11,16,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
 h1,h2,.hero h2{font-family:"Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:0}
 h1{font-size:28px;letter-spacing:3px}
 h2{font-size:26px;margin:30px 0 10px}
@@ -27,18 +27,18 @@ button,input,select{padding:10px 13px;border-radius:4px;border:1px solid var(--l
 button{cursor:pointer}button:hover{transform:translateY(-2px);border-color:var(--amber)}button:active{transform:scale(.95)}
 button.active,.chip.on{background:var(--amber);color:#1a1405;border-color:var(--amber)}
 .chip{font-size:13px;padding:7px 11px}.chip small{opacity:.7;margin-left:4px}
-#search,#mq{flex:1;min-width:200px}
+#search{flex:1;min-width:200px}
 :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .spin{animation:pulse .8s infinite}
 .muted{color:#9fb0aa;font-size:12px;margin:4px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;perspective:900px}
-.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 12px 12px 64px;min-height:84px;cursor:pointer;opacity:0;transform:translateY(18px) scale(.96);animation:rise .5s ease forwards;animation-delay:var(--d,0s);transition:border-color .2s,box-shadow .2s;overflow:hidden}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 12px 12px 64px;min-height:84px;cursor:pointer;animation:rise .5s ease backwards;animation-delay:var(--d,0s);transition:border-color .2s,box-shadow .2s,transform .15s;overflow:hidden}
 .card.nolead{padding-left:12px}
 .card.tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.03)}
 .card:hover{border-color:var(--amber);box-shadow:0 0 22px rgba(255,201,74,.18)}
 .card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,201,74,.16),transparent 55%);opacity:0;transition:opacity .25s;pointer-events:none}
 .card:hover::after{opacity:1}
-.card.playing{border-color:var(--amber);animation:rise .5s ease forwards,glow 1.6s infinite}
+.card.playing{border-color:var(--amber);animation:rise .5s ease backwards,glow 1.6s infinite}
 .card.down{opacity:.5!important;border-style:dashed}
 .card img{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:44px;height:44px;object-fit:contain;background:rgba(255,255,255,.08);border-radius:4px;padding:3px}
 .card strong{display:block;font-size:15px;padding-right:22px}
@@ -48,14 +48,14 @@ button.active,.chip.on{background:var(--amber);color:#1a1405;border-color:var(--
 .premium{border-color:#7a6230;padding-left:12px}.premium strong{color:#e9c16b}
 .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;animation:pulse 1s infinite}
 #toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;gap:6px;align-items:center}
-.toast{background:#101c1f;border:1px solid var(--amber);padding:9px 16px;border-radius:4px;animation:rise .3s forwards;opacity:0}
+.toast{background:#101c1f;border:1px solid var(--amber);padding:9px 16px;border-radius:4px;animation:rise .3s backwards}
 .kbd{font:12px monospace;border:1px solid var(--line);border-radius:3px;padding:0 5px}
 body.theater main>*:not(.stage):not(header){opacity:.18;pointer-events:none;transition:opacity .4s}
 body.theater .stage{position:sticky;top:60px;z-index:3}
-nav{display:flex;gap:6px;flex-wrap:wrap}nav button.active{background:var(--amber);color:#1a1405;border-color:var(--amber)}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button.active{background:var(--amber);color:#1a1405;border-color:var(--amber)}header{flex-wrap:wrap}
 h3.sec{grid-column:1/-1;font:900 22px "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:16px 0 2px;color:var(--amber)}
 #matches{display:flex;flex-direction:column;gap:8px}#matches h3.sec{margin:14px 0 0}
-.match{display:grid;grid-template-columns:120px 1fr 70px 1fr auto auto;gap:8px;align-items:center;opacity:0;animation:rise .4s forwards;animation-delay:var(--d,0s);padding:8px 12px}
+.match{display:grid;grid-template-columns:120px 1fr 70px 1fr auto auto;gap:8px;align-items:center;animation:rise .4s backwards;animation-delay:var(--d,0s);padding:8px 12px}
 .match b{text-align:center;font-size:18px}
 .team{text-align:left;background:none;border:0;padding:4px;font-weight:600}.team:hover{transform:none;color:var(--amber)}.team.on{color:var(--amber)}
 .when{font-size:13px;color:#9fb0aa}.liveM .when{color:var(--red);font-weight:700;animation:pulse 1s infinite}.mine{border-color:var(--amber)}
@@ -63,41 +63,80 @@ h3.sec{grid-column:1/-1;font:900 22px "Big Shoulders Display",Impact,sans-serif;
 a.card{color:inherit;text-decoration:none;display:block}
 .stage.mini .panel{position:fixed;right:14px;bottom:14px;width:min(360px,92vw);z-index:9;box-shadow:0 8px 30px #000}.stage.mini .ctl,.stage.mini #playing{display:none}
 .compact .card{min-height:58px;padding-top:8px;padding-bottom:8px}.compact .card:not(.nolead){padding-left:52px}.compact .card img{width:34px;height:34px}.compact .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
-#qualityBar{display:none;gap:4px;flex-wrap:wrap;margin-top:6px}
-#qualityBar.show{display:flex}
-#qualityBar button{padding:4px 9px;font-size:12px}
-@keyframes drop{to{opacity:1;transform:none}}@keyframes rise{to{opacity:1;transform:translateY(0) scale(1)}}
+.crest{width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:6px}
+dialog{background:#101c1f;color:var(--chalk);border:1px solid var(--amber);border-radius:6px;max-width:520px}dialog::backdrop{background:rgba(0,0,0,.6)}
+#toTop{position:fixed;left:14px;bottom:14px;z-index:9}
+body.big{font-size:17px}body.calm *{animation:none!important;transition:none!important}body.calm .hero h2 span{opacity:1;transform:none}
+#nextBox b.cd{font:900 44px "Big Shoulders Display",Impact,sans-serif;color:var(--amber)}
+#player.fill{object-fit:cover}#sigSel{max-width:130px}.chipfav{font-size:13px;padding:6px 10px}
+@keyframes drop{to{opacity:1;transform:none}}@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.96)}}
 @keyframes pulse{50%{opacity:.35}}@keyframes glow{50%{box-shadow:0 0 26px rgba(255,201,74,.45)}}
 @media(max-width:600px){main{padding:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.hero h2 span,.toast{opacity:1;transform:none}}
+
+:root{--night:#05080d;--night2:#0c1722;--glass:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));--bd:rgba(255,255,255,.1);--r:16px;--panel:rgba(12,20,28,.62)}
+body[data-theme=esmeralda]{--night:#04110c;--night2:#0b2a1f}body[data-theme=dorado]{--night:#0d0a05;--night2:#2a1f0a}body[data-theme=carbon]{--night:#0a0a0c;--night2:#1c1c22}
+body{background:radial-gradient(1200px 700px at 80% -10%,var(--night2),transparent 60%),var(--night);letter-spacing:.01em}
+::selection{background:var(--amber);color:#111}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:9px}::-webkit-scrollbar-track{background:transparent}
+header{top:10px;margin:10px auto 0;width:calc(100% - 24px);max-width:1280px;padding:10px 16px;border:1px solid var(--bd);border-radius:20px;background:rgba(8,14,20,.6);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+h1{cursor:pointer;background:linear-gradient(90deg,var(--chalk),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:26px}
+nav{gap:4px;overflow-x:auto;flex:1;justify-content:center;flex-wrap:nowrap}
+nav button{border:0;background:transparent;border-radius:999px;padding:8px 13px;white-space:nowrap;color:#b9c6c4}nav button:hover{background:rgba(255,255,255,.08);transform:none;color:#fff}
+nav button.active{background:linear-gradient(135deg,var(--amber),color-mix(in srgb,var(--amber) 55%,#fff));color:#17130a;box-shadow:0 4px 18px color-mix(in srgb,var(--amber) 40%,transparent)}
+.panel,.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);box-shadow:0 8px 30px rgba(0,0,0,.28)}
+.card:hover{box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 0 1px var(--amber)}
+button,input,select{border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--bd)}.chip{border-radius:999px}
+button.active,.chip.on{background:linear-gradient(135deg,var(--amber),color-mix(in srgb,var(--amber) 55%,#fff));color:#17130a;border-color:transparent;font-weight:600}
+h2{display:flex;align-items:center;gap:10px;font-size:30px;letter-spacing:.04em}h2::before{content:"";width:5px;height:.85em;border-radius:3px;background:linear-gradient(var(--amber),transparent)}
+.hero h2{display:block}.hero h2::before{display:none}.hero h2 span{background:linear-gradient(180deg,#fff 20%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats b{background:linear-gradient(180deg,#fff,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+video{border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px var(--bd)}body.theater .stage{top:84px}body.nohero .hero{display:none}
+.mlist{display:flex;flex-direction:column;gap:8px}.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{color:#9fb0aa;font-weight:600;text-align:center;padding:8px;border-bottom:1px solid var(--bd)}.tbl td{padding:8px;text-align:center;border-bottom:1px solid rgba(255,255,255,.05)}
+.tbl td.tn{text-align:left;cursor:pointer;font-weight:600}.tbl tr.mine td.tn{color:var(--amber)}.tbl tr:hover td{background:rgba(255,255,255,.04)}.tbl td:last-child{font-weight:700;color:var(--amber)}
+.skel{height:84px;border-radius:var(--r);background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.04) 70%);background-size:200% 100%;animation:shim 1.2s linear infinite}@keyframes shim{to{background-position:-200% 0}}
+#pal{width:min(560px,92vw);padding:0;overflow:hidden}#palQ{width:100%;border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:16px;font-size:16px}
+#palR button{display:block;width:100%;text-align:left;border:0;border-radius:0;background:none}#palR button:hover,#palR button.sel{background:rgba(255,255,255,.08);transform:none}
+@media(max-width:800px){header{flex-direction:column;align-items:stretch}nav{justify-content:flex-start}}
 </style></head><body>
 <canvas id="scene" aria-hidden="true"></canvas>
-<header><h1>LMAX</h1><nav><button data-go="matches" class="active">⚽ Partidos</button><button data-go="channels">📺 Canales</button><button data-go="countries">🌎 Países</button><button data-go="settings">⚙ Ajustes</button></nav><span id="status">Cargando...</span></header>
+<header><h1>LMAX</h1><nav><button data-go="now" class="active">⏱ Ahora <span id="liveN"></span></button><button data-go="matches">⚽ Partidos</button><button data-go="comps">🏆 Competiciones</button><button data-go="foot">📺 Fútbol</button><button data-go="news">📰 Noticias</button><button data-go="movies">🎬 Cine y series</button><button data-go="countries">🌎 Países</button><button data-go="settings">⚙ Ajustes</button><button id="bSearch" title="Buscar (Ctrl+K)">🔍</button><button id="bHelp" title="Atajos (?)">?</button></nav><span id="srv" class="muted" title="Estado del servidor local"></span><span id="clock" class="muted"></span><span id="status">Cargando...</span></header>
 <main>
-<section class="hero"><h2 id="title">Pasión por el fútbol</h2><p>Canales deportivos de Latinoamérica y Europa desde fuentes públicas. Señales agrupadas, verificación local y partidos integrados.</p>
+<section class="hero"><h2 id="title">Todo en vivo</h2><p>Fútbol, noticias, series y películas gratis, en un solo lugar.</p>
 <div class="stats"><div><b id="nCh">0</b><span>canales</span></div><div><b id="nCo">0</b><span>países</span></div><div><b id="nSg">0</b><span>señales</span></div></div></section>
 
-<section class="stage"><div class="panel"><video id="player" controls playsinline></video>
+<section class="stage"><div class="panel"><video id="player" controls playsinline></video><div class="ctl" id="favBar"></div>
 <p id="playing" class="muted">Elegí un canal o apretá <span class="kbd">?</span> para ver los atajos.</p>
-<div id="qualityBar"></div>
-<div class="ctl"><button id="bPrev" title="Anterior (P)">⏮</button><button id="bNext" title="Siguiente (N)">⏭</button><button id="bFav" title="Favorito (F)">★ Favorito</button><button id="bRetry" title="Otra señal (R)">↻ Otra señal</button><button id="bPip" title="Imagen en imagen">▣ PiP</button><button id="bTheater" title="Modo teatro (T)">▭ Teatro</button><button id="bBan" title="Descartar canal (X)">✖ Descartar</button><button id="bCopy" title="Copiar enlace para VLC">⧉ Copiar señal</button></div></div></section>
+<div class="ctl"><button id="bPrev" title="Anterior (P)">⏮</button><button id="bNext" title="Siguiente (N)">⏭</button><button id="bFav" title="Favorito (F)">★ Favorito</button><button id="bRetry" title="Otra señal (R)">↻ Otra señal</button><button id="bPip" title="Imagen en imagen">▣ PiP</button><button id="bTheater" title="Modo teatro (T)">▭ Teatro</button><select id="sigSel" title="Elegir señal" hidden></select><button id="bFit" title="Ajuste de pantalla">⛶ Ajuste</button><button id="bEnh" title="Realce de imagen">☀ Realce</button><button id="bShot" title="Captura de pantalla">📷</button><button id="bSleep" title="Temporizador de sueño">⏾ Dormir</button><button id="bBan" title="Descartar canal (X)">✖ Descartar</button><button id="bCopy" title="Copiar enlace para VLC">⧉ Copiar señal</button></div></div></section>
 
+<section data-view="now"><h2>Ahora</h2><div class="panel" id="nextBox"><p class="muted">Cargando partidos…</p></div>
+<h3 class="sec" style="margin-top:18px">En vivo ahora</h3><div id="nowLive"></div>
+<h3 class="sec">De tus competiciones favoritas hoy</h3><div id="nowComp"></div>
+<h3 class="sec">Empiezan en los próximos 10 minutos</h3><div id="nowSoon"></div>
+<h3 class="sec">Más tarde hoy</h3><div id="nowLater"></div>
+<h3 class="sec">Noticias de Argentina</h3><div class="grid" id="nowNews"></div>
+<h3 class="sec">Series y películas</h3><div class="grid" id="nowMov"></div>
+<h3 class="sec">Canales de fútbol listos para ver</h3><div class="grid" id="nowCh"></div></section>
+<section data-view="comps" hidden><h2>Competiciones</h2><div id="compList"></div>
+<div id="compDetail" hidden><div class="bar"><button id="compBack">← Todas</button><h2 id="compTitle" style="margin:0"></h2><button id="compM" class="active">Partidos</button><button id="compT">Tabla</button><button id="compCh">📺 Dónde ver</button><button id="compStar" title="Torneo favorito">☆</button><button id="compRf">↻</button><span id="compInfo" class="muted"></span></div><div id="compBody"></div></div></section>
 <section data-view="matches"><h2>Partidos</h2><div class="bar" id="days"></div>
-<div class="bar"><input id="mq" placeholder="Buscar equipo o liga..."><button id="mFav">★ Mis equipos</button><button id="mLive">● En vivo</button><select id="mLg"><option value="">Todas las ligas</option></select><button id="mIcs">⇩ Calendario (.ics)</button><span id="mInfo" class="muted"></span></div>
-<div id="matches"></div><h2>Competiciones</h2><div class="grid" id="leagues"></div></section>
-<section data-view="channels" hidden><h2>Canales</h2>
+<div class="bar"><input id="mq" placeholder="Buscar equipo o liga..."><button id="mFav">★ Mis equipos</button><button id="mLive">● En vivo</button><select id="mLg"><option value="">Todas las ligas</option></select><button id="mCopy">⧉ Copiar resumen</button><button id="mIcs">⇩ Calendario (.ics)</button><span id="mInfo" class="muted"></span></div>
+<p id="mineToday" class="muted" style="color:var(--amber)"></p><div id="matches"></div></section>
+<section data-view="channels" hidden><h2>Canales</h2><div class="bar" id="kinds"></div><div class="bar" id="subs"></div>
 <div class="bar" id="regions"><button data-region="all" class="active">Todos</button><button data-region="latam">Latinoamérica</button><button data-region="europe">Europa</button><button data-region="favorites">Favoritos ★</button><button data-region="recent">Recientes</button></div>
-<div class="bar"><input id="search" placeholder="Buscar canal o país... ( / )"><select id="country"><option value="">Todos los países</option></select><select id="sort"><option value="region">Por región</option><option value="plays">Más vistos</option><option value="az">A–Z</option><option value="country">Por país</option><option value="hd">HD primero</option><option value="signals">Más señales</option><option value="score">Mejor score</option></select><button id="hdOnly">Solo HD</button></div>
+<div class="bar"><input id="search" placeholder="Buscar canal o país... ( / )"><select id="country"><option value="">Todos los países</option></select><select id="sort"><option value="region">Por región</option><option value="favs">Favoritos primero</option><option value="plays">Más vistos</option><option value="az">A–Z</option><option value="country">Por país</option><option value="hd">HD primero</option><option value="signals">Más señales</option></select><button id="hdOnly">Solo HD</button><button id="vOnly">✔ Solo verificados</button></div>
 <div class="bar" id="sources"></div>
-<div class="bar"><button id="refresh">↻ Actualizar catálogo</button><button id="bVerify">✔ Verificar señales</button><span id="hcMini" class="muted"></span><button id="bExport">⇩ Exportar favoritos .m3u</button><button id="bFx">✦ Efectos 3D</button><span id="updated" class="muted"></span></div>
+<div class="bar"><button id="refresh">↻ Actualizar catálogo</button><button id="bRand" title="Canal al azar (G)">🎲 Al azar</button><button id="bVerify">✔ Verificar señales</button><span id="hcMini" class="muted"></span><button id="bExport">⇩ Exportar favoritos .m3u</button><button id="bFx">✦ Efectos 3D</button><span id="updated" class="muted"></span></div>
 <p id="count" class="muted"></p><div class="grid" id="channels"></div><div class="bar" style="justify-content:center"><button id="more" hidden>Ver más</button></div>
 
-<h2>Premium</h2><p class="muted">Servicios de pago: LMAX no incluye sus transmisiones. Cada tarjeta abre el sitio oficial.</p><div class="grid" id="premium"></div></section>
+
+<h2>Premium</h2><p class="muted">Servicios de pago: LMAX no incluye sus transmisiones. Cada tarjeta abre el sitio oficial para suscribirte o ver la grilla.</p><div class="grid" id="premium"></div>
+<h2>Servicios oficiales gratuitos</h2><p class="muted">Sitios oficiales de TV y cine gratis (algunos con anuncios o solo en ciertos países). Cada tarjeta abre la página oficial.</p><div class="grid" id="legal"></div></section>
 <section data-view="countries" hidden><h2>Países</h2><p class="muted">Toda Latinoamérica y lo más popular de Europa. Tocá un país para ver sus canales.</p><div class="grid" id="countryGrid"></div></section>
-<section data-view="settings" hidden><h2>Ajustes</h2><div class="panel"><p class="muted">Las señales se prueban desde tu PC. Se descartan las que no responden en tu red/país.</p>
-<div class="ctl"><button id="sHide"></button><button id="sAuto"></button><button id="sPreferHd"></button><button id="sVerify">✔ Verificar ahora</button><button id="sClear">Borrar verificaciones</button></div><p id="hc" class="muted"></p>
-<div class="ctl"><button id="sBackup">⇩ Copia de seguridad</button><button id="sRestore">⇧ Restaurar copia</button><input type="file" id="sFile" accept=".json" hidden><button id="sNotif">🔔 Activar avisos de partidos</button></div><div class="ctl"><button id="sCompact"></button><button id="sClearRec">Borrar recientes</button><button id="sUnban"></button></div><div class="ctl" id="accents"><span class="muted">Color de acento:</span></div><p id="stats" class="muted"></p></div></section>
-</main><div id="toasts" role="status" aria-live="polite"></div>
+<section data-view="settings" hidden><h2>Ajustes</h2><div class="panel"><p class="muted">Las señales se prueban desde tu PC, así que se descartan las que no responden en tu país.</p>
+<div class="ctl"><button id="sHide"></button><button id="sAuto"></button><button id="sVerify">✔ Verificar ahora</button><button id="sClear">Borrar verificaciones</button></div><progress id="hcBar" value="0" max="1" hidden style="width:100%"></progress><p id="hc" class="muted"></p>
+<div class="ctl"><button id="sBackup">⇩ Copia de seguridad</button><button id="sRestore">⇧ Restaurar copia</button><input type="file" id="sFile" accept=".json" hidden><button id="sNotif">🔔 Activar avisos de partidos</button></div><div class="ctl"><button id="sCompact"></button><button id="sBig"></button><button id="sCalm"></button><button id="sExpV">⇩ Exportar verificados .m3u</button><button id="sRetry">↻ Reintentar caídos</button><button id="sTheme"></button><button id="sHero"></button><button id="sQuiet"></button><button id="sReset">Restablecer todo</button><button id="sClearRec">Borrar recientes</button><button id="sUnban"></button></div><div class="ctl" id="accents"><span class="muted">Color de acento:</span></div><div class="ctl"><input id="teamIn" placeholder="Seguir equipo (ej: Racing Club)"><button id="teamAdd">+ Seguir</button></div><div class="ctl" id="teamsList"></div><p id="stats" class="muted"></p></div></section>
+</main><dialog id="pal"><input id="palQ" placeholder="Buscar canal, competición o sección…" autocomplete="off"><div id="palR"></div></dialog><button id="toTop" hidden title="Subir">↑</button><dialog id="help"><h3 style="margin:0 0 8px">Atajos de teclado</h3><p class="muted" style="line-height:2"><span class="kbd">/</span> buscar · <span class="kbd">F</span> favorito · <span class="kbd">N</span>/<span class="kbd">P</span> o ←/→ cambiar canal · <span class="kbd">B</span> canal anterior · <span class="kbd">G</span> al azar · <span class="kbd">K</span> cambiar tipo (fútbol/noticias/cine) · <span class="kbd">R</span> otra señal · <span class="kbd">T</span> teatro · <span class="kbd">M</span> silenciar · <span class="kbd">+</span>/<span class="kbd">-</span> volumen · <span class="kbd">L</span> pantalla completa · <span class="kbd">X</span> descartar · <span class="kbd">1</span>–<span class="kbd">6</span> secciones · <span class="kbd">C</span> competiciones · <span class="kbd">Ctrl</span>+<span class="kbd">K</span> buscador</p><form method="dialog"><button>Cerrar</button></form></dialog><div id="toasts" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -110,26 +149,22 @@ const SRC={
  sports:{name:"iptv-org · Deportes"},
  countries:{name:"iptv-org · Países"},
  api:{name:"iptv-org · API y logos"},
- freetv:{name:"Free-TV · Gratuitos"}
+ freetv:{name:"Free-TV · Gratuitos"},
+ spa:{name:"iptv-org · Español"},
+ por:{name:"iptv-org · Portugués"},
+ cats:{name:"iptv-org · Noticias, cine y series"}
 };
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-
-/* ---------- estado ---------- */
-let favs=store.get("lmax20-favs",[]),recents=store.get("lmax20-rec",[]),srcOn=store.get("lmax20-src",{sports:1,countries:1,api:1,freetv:1}),fx=store.get("lmax20-fx",true);
-let raw={sports:[],countries:[],api:[],freetv:[]},channelsAll=[],health=store.get("lmax20-health",{}),set=store.get("lmax20-set",{hide:1,auto:1,preferHd:1,compact:0});
-let teams=store.get("lmax20-teams",[]),ban=store.get("lmax20-ban",[]),plays=store.get("lmax20-plays",{});
-let channels=[],view=[],region=store.get("lmax20-region","all"),hdOnly=false,shown=0,current=null,urlIdx=0,hls=null,down=new Set();
+let favs=store.get("lmax17-favs",[]),recents=store.get("lmax17-rec",[]),srcOn=store.get("lmax17-src",{sports:1,countries:1,api:1,freetv:1}),fx=store.get("lmax17-fx",true);
+let raw={sports:[],countries:[],api:[],freetv:[],spa:[],por:[],cats:[]},channelsAll=[],health=store.get("lmax18-health",{}),set=store.get("lmax18-set",{hide:1,auto:1}),teams=store.get("lmax18-teams",[]),channels=[],view=[],region="all",hdOnly=false,shown=0,current=null,urlIdx=0,hls=null,down=new Set();
 const PAGE=48;
-let playing=false,scrollY=0,mx=0,my=0,kick=0,tint=0x1d8a63,mLiveOnly=false;
-let mediaRecoverFails=0, fallbackTimer=null, startPlayTs=0;
+let playing=false,scrollY=0,mx=0,my=0,kick=0,tint=0x1d8a63;
 
 /* ---------- utilidades ---------- */
-function toast(m,ms=3200){const t=document.createElement("div");t.className="toast";t.textContent=m;$("#toasts").append(t);setTimeout(()=>t.remove(),ms)}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;$("#toasts").append(t);setTimeout(()=>t.remove(),3200)}
 function countUp(el,n){if(reduce){el.textContent=n;return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
-function debounce(fn,ms){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}}
-function normTxt(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim()}
 (function(){const t=$("#title"),txt=t.textContent;t.textContent="";[...txt].forEach((ch,i)=>{const s=document.createElement("span");s.textContent=ch===" "?"\u00a0":ch;s.style.animationDelay=(i*55)+"ms";t.append(s)});t.setAttribute("aria-label",txt)})();
 
 /* ---------- escena three.js ---------- */
@@ -178,10 +213,10 @@ function normTxt(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u03
 
 /* ---------- parseo y fuentes ---------- */
 function codes(c){return (c.country||"").split(/[;,|]/).map(x=>x.trim().toUpperCase()).filter(Boolean)}
-function isFootball(c){return /sport|f[uú]tbol|football|soccer|deport|espn|fox sports|tnt sport|tyc|t\.y\.c|win sports|directv sport|gol tv|teledeporte|dazn|sky sport|bein sport|eleven sport|canal\+ sport|movistar sport|sportv|premiere|liga|champions|fifa|uefa/.test((c.name+" "+c.group).toLowerCase())}
+function isFootball(c){return /sport|f[uú]tbol|football|soccer|deport|espn|fox sports|tnt sport|tyc|t\.y\.c|win sports|directv sport|gol tv|teledeporte|dazn|sky sport|bein sport|eleven sport|canal\+ sport|movistar sport|sportv|premiere|liga|champions|fifa|uefa|madrid tv|bar[cç]a tv|mutv|lfc tv|chelsea tv|benfica|sporting tv|\bol[eé]\b|combate|band sports|dsports|d sports|caliente tv|zapping sport|eurosport|futsal|libertadores|sudamericana|eliminatorias|tycs/.test((c.name+" "+c.group).toLowerCase())}
 const isHD=s=>/1080|720|\bfhd\b|\bhd\b/i.test(s||"");
 function parse(text,src,defaultCode=""){
- const out=[];let name="",country="",group="",logo="";
+ const out=[];let name="",country="",group="",logo="",ref="",ua="";
  for(const line of text.split(/\r?\n/)){
   if(line.startsWith("#EXTINF")){
    name=(line.match(/,(.*)$/)||[])[1]?.trim()||"Canal deportivo";
@@ -189,8 +224,8 @@ function parse(text,src,defaultCode=""){
    group=(line.match(/group-title="([^"]*)"/)||[])[1]||"Deportes";
    logo=(line.match(/tvg-logo="([^"]*)"/)||[])[1]||"";
    if(!country&&nameCode[group.toLowerCase()])country=nameCode[group.toLowerCase()];
-  }else if(/^https?:\/\//i.test(line.trim())){
-   out.push({name,url:line.trim(),country,group,logo,hd:isHD(name),src});name="";country=defaultCode;group="";logo=""}
+  }else if(line.startsWith("#EXTVLCOPT:")){const m=line.match(/http-(referrer|referer|user-agent)=(.*)$/i);if(m){if(/user/i.test(m[1]))ua=m[2].trim();else ref=m[2].trim()}}else if(/^https?:\/\//i.test(line.trim())){
+   out.push({name:name.replace(/\s*\[(Geo-blocked|Not 24\/7)\]/gi,"").trim()||name,url:line.trim(),country,group,logo,hd:isHD(name),geo:/geo-blocked/i.test(name),ref,ua,src});name="";country=defaultCode;group="";logo="";ref="";ua=""}
  }
  return out;
 }
@@ -200,49 +235,28 @@ const loaders={
  sports:async()=>parse(await getText(IO+"iptv/categories/sports.m3u"),"sports"),
  countries:async()=>(await Promise.all(Object.keys(countrySources).map(c=>getText(IO+"iptv/countries/"+c.toLowerCase()+".m3u").then(t=>parse(t,"countries",c)).catch(()=>[])))).flat(),
  freetv:async()=>parse(await getText("https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"),"freetv"),
+ spa:async()=>parse(await getText(IO+"iptv/languages/spa.m3u"),"spa"),
+ por:async()=>parse(await getText(IO+"iptv/languages/por.m3u"),"por"),
+ cats:async()=>(await Promise.all(["news","movies","series","classic","comedy"].map(k=>getText(IO+"iptv/categories/"+k+".m3u").then(t=>parse(t,"cats")).catch(()=>[])))).flat(),
  api:async()=>{
   const [ch,st,lg]=await Promise.all([getJson(IO+"api/channels.json"),getJson(IO+"api/streams.json"),getJson(IO+"api/logos.json").catch(()=>[])]);
-  const map=new Map(ch.filter(c=>(c.categories||[]).includes("sports")&&!c.is_nsfw&&!c.closed).map(c=>[c.id,c]));
+  const WANT=["sports","news","movies","series"],map=new Map(ch.filter(c=>(c.categories||[]).some(k=>WANT.includes(k))&&!c.is_nsfw&&!c.closed).map(c=>[c.id,c]));
   const logos=new Map();lg.forEach(l=>{if(!logos.has(l.channel))logos.set(l.channel,l.url)});
-  return st.filter(s=>s.channel&&map.has(s.channel)&&/^https?:/.test(s.url)).map(s=>{const c=map.get(s.channel);return{name:c.name,url:s.url,country:c.country||"",group:"Deportes",logo:logos.get(c.id)||"",hd:isHD(s.quality||s.label||c.name),src:"api"}});
+  return st.filter(s=>s.channel&&map.has(s.channel)&&/^https?:/.test(s.url)).map(s=>{const c=map.get(s.channel);return{name:c.name,url:s.url,ref:s.referrer||"",ua:s.user_agent||"",country:c.country||"",group:(c.categories||[]).includes("sports")?"Deportes":(c.categories||[]).includes("news")?"News":(c.categories||[]).includes("movies")?"Movies":"Series",logo:logos.get(c.id)||"",hd:isHD(s.quality||s.label||c.name),src:"api"}});
  }
 };
 function norm(n){return n.toLowerCase().replace(/\(.*?\)|\[.*?\]/g,"").replace(/[^a-z0-9]/g,"")}
-
-/* Score compuesto: vivo*3 + HD*2 + (baja latencia implícita por orden) */
-function signalScore(url, ch){
-  const h=health[url];
-  const alive=(h&&h[0]===1)?3:(h&&h[0]===0)?0:1; // desconocido = 1
-  const hd=isHD(url)||ch.hd?2:0;
-  return alive*3 + hd*2;
-}
-function sortUrlsByScore(ch){
-  ch.urls.sort((a,b)=>{
-    const sa=signalScore(a,ch), sb=signalScore(b,ch);
-    if(sa!==sb)return sb-sa;
-    // estable: HD textual, luego orden original
-    const ha=isHD(a)?1:0, hb=isHD(b)?1:0;
-    return hb-ha;
-  });
-}
-
 function build(){
  const m=new Map();
  for(const s in raw){if(!srcOn[s])continue;
   for(const c of raw[s]){
-   if(!isFootball(c)||!keep(c))continue;
-   const key=norm(c.name)+"|"+(codes(c)[0]||"");let o=m.get(key);
-   if(!o){o={key,name:c.name,urls:[],country:c.country||"",group:c.group,logo:"",hd:false,src:new Set()};m.set(key,o)}
+   const kd=kindOf(c);if(!kd)continue;
+   const key=norm(c.name)+"|"+(codes(c)[0]||"")+(kd==="foot"?"":"|"+kd);let o=m.get(key);
+   if(!o){o={key,kind:kd,name:c.name,urls:[],country:c.country||"",group:c.group,logo:"",hd:false,src:new Set()};m.set(key,o)}
    if(!o.urls.includes(c.url))o.urls.push(c.url);
-   if(!o.logo&&c.logo)o.logo=c.logo;if(c.hd)o.hd=true;if(!o.country&&c.country)o.country=c.country;o.src.add(s);
+   if(!o.logo&&c.logo)o.logo=c.logo;if(c.hd)o.hd=true;if(c.geo)o.geo=true;if(c.ref||c.ua)HDR[c.url]={r:c.ref,u:c.ua};if(!o.country&&c.country)o.country=c.country;o.src.add(s);
   }}
- channelsAll=[...m.values()];
- channelsAll.forEach(o=>{
-   sortUrlsByScore(o);
-   const z=codes(o);o.reg=z.some(x=>latam.includes(x))?"latam":z.some(x=>europe.includes(x))?"europe":"other";
-   o.score=o.urls.reduce((a,u)=>a+signalScore(u,o),0);
- });
- applyHealth();
+ channelsAll=[...m.values()];channelsAll.forEach(o=>{const z=codes(o);o.reg=z.some(x=>latam.includes(x))?"latam":z.some(x=>europe.includes(x))?"europe":"other"});applyHealth();
  const cs=new Set();channels.forEach(c=>codes(c).forEach(x=>cs.add(x)));
  countUp($("#nCh"),channels.length);countUp($("#nCo"),cs.size);countUp($("#nSg"),channels.reduce((a,c)=>a+c.urls.length,0));
  $("#status").textContent=channels.length?"● "+channels.length+" canales":"Sin conexión al catálogo";
@@ -253,14 +267,14 @@ function drawSources(){
  const box=$("#sources");box.replaceChildren();
  for(const s in SRC){const b=document.createElement("button");b.className="chip"+(srcOn[s]?" on":"");
   b.textContent=SRC[s].name;const sm=document.createElement("small");sm.textContent=raw[s].length;b.append(sm);
-  b.onclick=()=>{srcOn[s]=srcOn[s]?0:1;store.set("lmax20-src",srcOn);build();drawSources();render()};box.append(b)}
+  b.onclick=()=>{srcOn[s]=srcOn[s]?0:1;store.set("lmax17-src",srcOn);build();drawSources();render()};box.append(b)}
 }
 async function load(){
- $("#refresh").classList.add("spin");$("#status").textContent="Actualizando fuentes...";
+ $("#refresh").classList.add("spin");if(!channels.length)skeleton($("#channels"),8);$("#status").textContent="Actualizando fuentes...";
  await Promise.all(Object.keys(loaders).map(async s=>{try{raw[s]=await loaders[s]()}catch{toast("No se pudo leer: "+SRC[s].name)}}));
  build();drawSources();$("#updated").textContent="Actualizado: "+new Date().toLocaleString();
- $("#refresh").classList.remove("spin");render();if(set.auto)verify();
- const last=store.get("lmax20-last",null),lc=channels.find(c=>c.key===last);
+ $("#refresh").classList.remove("spin");render();drawNow();if(set.auto)verify();
+ const last=store.get("lmax17-last",null),lc=channels.find(c=>c.key===last);
  if(lc&&!current){const l=$("#playing");l.textContent="Último visto: "+lc.name+" — clic para continuar";l.style.cursor="pointer";l.onclick=()=>{l.onclick=null;l.style.cursor="";play(lc)}}
 }
 
@@ -270,16 +284,16 @@ function filtered(){
  let d=channels.filter(c=>{
   const cs=codes(c);
   const ok=region==="all"||(region==="favorites"&&favs.includes(c.key))||(region==="recent"&&recents.includes(c.key))||(region==="latam"&&cs.some(x=>latam.includes(x)))||(region==="europe"&&cs.some(x=>europe.includes(x)));
-  return ok&&(!co||cs.includes(co))&&(!hdOnly||c.hd)&&(c.name+" "+c.group+" "+cs.map(x=>countrySources[x]||x).join(" ")).toLowerCase().includes(q);
+  return ok&&(!co||cs.includes(co))&&(kind==="all"||c.kind===kind)&&subOk(c)&&(!hdOnly||c.hd)&&(!vOnly||c.urls.some(u=>health[u]&&health[u][0]===1))&&(c.name+" "+c.group+" "+cs.map(x=>countrySources[x]||x).join(" ")).toLowerCase().includes(q);
  });
  const cn=c=>countrySources[codes(c)[0]]||"zzz";
  if(region==="recent")d.sort((a,b)=>recents.indexOf(a.key)-recents.indexOf(b.key));
  else if(sort==="region")d.sort((a,b)=>RO[a.reg]-RO[b.reg]||cn(a).localeCompare(cn(b))||a.name.localeCompare(b.name));
+ else if(sort==="favs")d.sort((a,b)=>favs.includes(b.key)-favs.includes(a.key)||a.name.localeCompare(b.name));
  else if(sort==="plays")d.sort((a,b)=>(plays[b.key]||0)-(plays[a.key]||0)||a.name.localeCompare(b.name));
  else if(sort==="az")d.sort((a,b)=>a.name.localeCompare(b.name));
  else if(sort==="country")d.sort((a,b)=>cn(a).localeCompare(cn(b))||a.name.localeCompare(b.name));
  else if(sort==="hd")d.sort((a,b)=>b.hd-a.hd||a.name.localeCompare(b.name));
- else if(sort==="score")d.sort((a,b)=>(b.score||0)-(a.score||0)||a.name.localeCompare(b.name));
  else d.sort((a,b)=>b.urls.length-a.urls.length||a.name.localeCompare(b.name));
  return d;
 }
@@ -290,7 +304,7 @@ function addTilt(el){
  el.addEventListener("pointerleave",()=>{el.classList.remove("tilt");el.style.removeProperty("--rx");el.style.removeProperty("--ry")});
 }
 function toggleFav(c){
- favs=favs.includes(c.key)?favs.filter(x=>x!==c.key):[...favs,c.key];store.set("lmax20-favs",favs);kick=1;
+ favs=favs.includes(c.key)?favs.filter(x=>x!==c.key):[...favs,c.key];store.set("lmax17-favs",favs);kick=1;
  toast(favs.includes(c.key)?"★ Agregado a favoritos":"Quitado de favoritos");updateFavBtn();
 }
 function card(c,i){
@@ -299,178 +313,47 @@ function card(c,i){
  if(c.logo){const im=document.createElement("img");im.loading="lazy";im.alt="";im.src=c.logo;im.onerror=()=>{im.remove();el.classList.add("nolead")};el.append(im)}
  const b=document.createElement("strong");b.textContent=c.name;
  if(c.hd){const h=document.createElement("span");h.className="badge";h.textContent="HD";b.append(h)}
+ if(c.geo){const h=document.createElement("span");h.className="badge r";h.textContent="geo";h.title="Puede estar bloqueado fuera de su país";b.append(h)}
+ if(c.urls.some(u=>health[u]&&health[u][0]===1)){const h=document.createElement("span");h.className="badge";h.textContent="✔";h.title="Señal verificada";b.append(h)}
  if(down.has(c.key)){const h=document.createElement("span");h.className="badge r";h.textContent="caído";b.append(h)}
- const p=document.createElement("p");p.className="muted";p.textContent=(codes(c).map(x=>countrySources[x]||x).join(", ")||"País sin identificar")+" · "+c.urls.length+(c.urls.length>1?" señales":" señal");
+ const p=document.createElement("p");p.className="muted";p.textContent=({foot:"⚽ ",news:"📰 ",movies:"🎬 "}[c.kind]||"")+(codes(c).map(x=>countrySources[x]||x).join(", ")||"País sin identificar")+" · "+c.urls.length+(c.urls.length>1?" señales":" señal");
  const f=document.createElement("span");f.className="tag";f.textContent="▶ Reproducir";
  const s=document.createElement("button");s.className="star"+(favs.includes(c.key)?" on":"");s.textContent="★";s.setAttribute("aria-label","Favorito");
  s.onclick=e=>{e.stopPropagation();toggleFav(c);s.classList.toggle("on");if(region==="favorites")render()};
  el.append(s,b,p,f);el.onclick=()=>play(c);el.onkeydown=e=>{if(e.key==="Enter")play(c)};addTilt(el);return el;
 }
 function render(){
- view=filtered();shown=0;$("#channels").replaceChildren();more();
- $("#count").textContent=view.length+" canales (señales alternativas agrupadas por canal).";
+ drawKinds();view=filtered();shown=0;$("#channels").replaceChildren();more();
+ $("#count").textContent=view.length+" canales (señales alternativas agrupadas por canal)."+(channelsAll.length>channels.length?" "+(channelsAll.length-channels.length)+" ocultos (caídos o descartados).":"");
 }
 function more(){
  const box=$("#channels");view.slice(shown,shown+PAGE).forEach((c,i)=>{const pv=view[shown+i-1];if($("#sort").value==="region"&&(!pv||pv.reg!==c.reg)){const h=document.createElement("h3");h.className="sec";h.textContent=REGN[c.reg];box.append(h)}box.append(card(c,shown+i))});shown+=PAGE;$("#more").hidden=shown>=view.length;
 }
 
-/* ---------- reproductor + HLS robusto ---------- */
-function updateFavBtn(){const on=current&&favs.includes(current.key);$("#bFav").textContent=(on?"★ En favoritos":"☆ Favorito");$("#bFav").classList.toggle("active",!!on)}
-function clearQualityBar(){const q=$("#qualityBar");q.classList.remove("show");q.replaceChildren()}
-function showLevels(levels){
-  const q=$("#qualityBar");q.replaceChildren();
-  if(!levels||levels.length<2){q.classList.remove("show");return}
-  q.classList.add("show");
-  const auto=document.createElement("button");auto.textContent="Auto";auto.className="active";
-  auto.onclick=()=>{if(hls)hls.currentLevel=-1;q.querySelectorAll("button").forEach(b=>b.classList.remove("active"));auto.classList.add("active")};
-  q.append(auto);
-  levels.forEach((lv,i)=>{
-    const h=lv.height||0;
-    const label=h>=1000?"1080p":h>=700?"720p":h>=400?"480p":(h||"?")+"p";
-    const b=document.createElement("button");b.textContent=label;
-    b.onclick=()=>{if(hls)hls.currentLevel=i;q.querySelectorAll("button").forEach(x=>x.classList.remove("active"));b.classList.add("active")};
-    q.append(b);
-  });
+/* ---------- reproductor ---------- */
+function updateFavBtn(){drawFavBar();const on=current&&favs.includes(current.key);$("#bFav").textContent=(on?"★ En favoritos":"☆ Favorito");$("#bFav").classList.toggle("active",!!on)}
+function play(c,idx=0){if(current&&current.key!==c.key)prevKey=current.key;
+ current=c;urlIdx=idx;const v=$("#player");if(hls){hls.destroy();hls=null}v.pause();v.removeAttribute("src");v.load();
+ document.querySelectorAll(".card.playing").forEach(x=>x.classList.remove("playing"));
+ document.querySelectorAll(".card").forEach(x=>{if(x.dataset.key===c.key)x.classList.add("playing")});
+ const l=$("#playing");l.onclick=null;l.style.cursor="";l.replaceChildren();const dot=document.createElement("span");dot.className="live";
+ l.append(dot,c.name+" · señal "+(idx+1)+"/"+c.urls.length);
+ playing=true;kick=1;updateFavBtn();if(idx===0){plays[c.key]=(plays[c.key]||0)+1;store.set("lmax19-plays",plays)}
+ recents=[c.key,...recents.filter(x=>x!==c.key)].slice(0,20);store.set("lmax17-rec",recents);store.set("lmax17-last",c.key);
+ if(!reduce&&idx===0)v.scrollIntoView({behavior:"smooth",block:"center"});
+ afterPlay(c,idx);const url=c.urls[idx],src=(px.has(url)||HDR[url])?pxUrl(url):url;
+ if(/\.m3u8(?:$|\?)/i.test(url)&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)fail()});hls.loadSource(src);hls.attachMedia(v)}else v.src=src;
+ v.play().catch(()=>{});
 }
-function createHls(){
-  return new Hls({
-    enableWorker:true,
-    lowLatencyMode:false,
-    maxBufferLength:30,
-    manifestLoadingMaxRetry:4,
-    levelLoadingMaxRetry:4,
-    fragLoadingMaxRetry:4,
-    manifestLoadingRetryDelay:800,
-    levelLoadingRetryDelay:800
-  });
-}
-function attachHlsHandlers(instance){
-  instance.on(Hls.Events.MANIFEST_PARSED,(e,data)=>{
-    showLevels(data.levels||[]);
-    mediaRecoverFails=0;
-  });
-  instance.on(Hls.Events.ERROR,(e,d)=>{
-    if(!d.fatal){
-      // non-fatal: dejar que hls.js reintente
-      return;
-    }
-    const details=d.details||"";
-    if(d.type===Hls.ErrorTypes.NETWORK_ERROR){
-      if(details===Hls.ErrorDetails.MANIFEST_LOAD_ERROR||details===Hls.ErrorDetails.MANIFEST_LOAD_TIMEOUT||details===Hls.ErrorDetails.MANIFEST_PARSING_ERROR){
-        // master/media roto → siguiente señal
-        fail();
-      }else{
-        try{instance.startLoad()}catch{fail()}
-      }
-    }else if(d.type===Hls.ErrorTypes.MEDIA_ERROR){
-      mediaRecoverFails++;
-      if(mediaRecoverFails<=2){
-        try{instance.recoverMediaError()}catch{recreateHls()}
-      }else{
-        recreateHls();
-      }
-    }else{
-      fail();
-    }
-  });
-}
-function recreateHls(){
-  if(!current)return;
-  const v=$("#player");
-  if(hls){try{hls.destroy()}catch{}hls=null}
-  mediaRecoverFails=0;
-  hls=createHls();
-  attachHlsHandlers(hls);
-  hls.loadSource(current.urls[urlIdx]);
-  hls.attachMedia(v);
-  v.play().catch(()=>{});
-}
-function bestStartIdx(c){
-  // ya ordenado por score en build()
-  for(let i=0;i<c.urls.length;i++){
-    const h=health[c.urls[i]];
-    if(!h||h[0]!==0)return i;
-  }
-  return 0;
-}
-function scheduleHdFallback(c,idx){
-  clearTimeout(fallbackTimer);
-  if(!set.preferHd)return;
-  if(!isHD(c.urls[idx])&&!c.hd)return;
-  // si arrancamos en HD, programar caída a SD a los 10s si no hay progreso
-  startPlayTs=Date.now();
-  fallbackTimer=setTimeout(()=>{
-    if(!current||current.key!==c.key)return;
-    if(urlIdx!==idx)return;
-    const v=$("#player");
-    // si aún no hay readyState decente o currentTime sigue en 0 → bajar
-    if(v.readyState<2||v.currentTime<0.5){
-      // buscar siguiente señal no-HD
-      for(let i=idx+1;i<c.urls.length;i++){
-        if(!isHD(c.urls[i])){
-          toast("Cambiando a calidad estándar");
-          play(c,i);
-          return;
-        }
-      }
-      // si no hay SD, probar siguiente igual
-      if(idx+1<c.urls.length){
-        toast("Cambiando a señal alternativa");
-        play(c,idx+1);
-      }
-    }
-  },10000);
-}
-function play(c,idx=null){
-  if(idx===null)idx=bestStartIdx(c);
-  clearTimeout(fallbackTimer);
-  current=c;urlIdx=idx;const v=$("#player");
-  if(hls){try{hls.destroy()}catch{}hls=null}
-  v.pause();v.removeAttribute("src");v.load();
-  clearQualityBar();
-  document.querySelectorAll(".card.playing").forEach(x=>x.classList.remove("playing"));
-  document.querySelectorAll(".card").forEach(x=>{if(x.dataset.key===c.key)x.classList.add("playing")});
-  const l=$("#playing");l.onclick=null;l.style.cursor="";l.replaceChildren();const dot=document.createElement("span");dot.className="live";
-  const sigLabel=c.urls.length>1?(" · señal "+(idx+1)+"/"+c.urls.length):"";
-  const hdLabel=isHD(c.urls[idx])||c.hd?" · HD":"";
-  l.append(dot,c.name+sigLabel+hdLabel);
-  document.title=c.name+" · LMAX";
-  playing=true;kick=1;updateFavBtn();
-  plays[c.key]=(plays[c.key]||0)+1;store.set("lmax20-plays",plays);
-  recents=[c.key,...recents.filter(x=>x!==c.key)].slice(0,20);store.set("lmax20-rec",recents);store.set("lmax20-last",c.key);
-  if(!reduce)v.scrollIntoView({behavior:"smooth",block:"center"});
-  const url=c.urls[idx];
-  mediaRecoverFails=0;
-  if(/\.m3u8(?:$|\?)/i.test(url)&&window.Hls&&Hls.isSupported()){
-    hls=createHls();
-    attachHlsHandlers(hls);
-    hls.loadSource(url);
-    hls.attachMedia(v);
-  }else{
-    v.src=url;
-  }
-  v.play().catch(()=>{});
-  scheduleHdFallback(c,idx);
-}
-function fail(){
-  if(current){health[current.urls[urlIdx]]=[0,Date.now()];store.set("lmax20-health",health)}
-  if(!current)return;
-  clearTimeout(fallbackTimer);
-  if(urlIdx+1<current.urls.length){
-    toast("Señal caída, probando alternativa "+(urlIdx+2)+"/"+current.urls.length);
-    play(current,urlIdx+1);
-  }else{
-    current.urls.forEach(u=>health[u]=[0,Date.now()]);
-    store.set("lmax20-health",health);
-    down.add(current.key);playing=false;
-    $("#playing").textContent=current.name+": ninguna señal responde ahora.";
-    toast("Canal sin señal");
-    clearQualityBar();
-    document.querySelectorAll(".card").forEach(x=>{if(x.dataset.key===current.key)x.classList.add("down")});
-  }
+function fail(){if(current&&!px.has(current.urls[urlIdx])&&!HDR[current.urls[urlIdx]]&&location.protocol==="http:"){px.add(current.urls[urlIdx]);store.set("lmax23-px",[...px]);toast("Reintentando por el proxy local");return play(current,urlIdx)}
+if(current){health[current.urls[urlIdx]]=[0,Date.now()];store.set("lmax18-health",health)}
+ if(!current)return;
+ if(urlIdx+1<current.urls.length){toast("Señal caída, probando alternativa "+(urlIdx+2)+"/"+current.urls.length);play(current,urlIdx+1)}
+ else{current.urls.forEach(u=>health[u]=[0,Date.now()]);store.set("lmax18-health",health);down.add(current.key);playing=false;$("#playing").textContent=current.name+": ninguna señal responde ahora.";toast("Canal sin señal");
+  document.querySelectorAll(".card").forEach(x=>{if(x.dataset.key===current.key)x.classList.add("down")})}
 }
 function step(d){if(!view.length)return;const i=view.findIndex(c=>current&&c.key===current.key);play(view[(i+d+view.length)%view.length]);}
-$("#player").addEventListener("error",fail);
+$("#player").addEventListener("error",()=>{if($("#player").getAttribute("src")||hls)fail()});
 $("#player").addEventListener("pause",()=>playing=false);$("#player").addEventListener("play",()=>playing=true);
 $("#bPrev").onclick=()=>step(-1);$("#bNext").onclick=()=>step(1);
 $("#bFav").onclick=()=>current?toggleFav(current):toast("Elegí un canal primero");
@@ -478,7 +361,7 @@ $("#bRetry").onclick=()=>{if(!current)return;play(current,(urlIdx+1)%current.url
 $("#bPip").onclick=async()=>{try{await $("#player").requestPictureInPicture()}catch{toast("Imagen en imagen no disponible")}};
 $("#bTheater").onclick=()=>{document.body.classList.toggle("theater");$("#bTheater").classList.toggle("active")};
 $("#bCopy").onclick=async()=>{if(!current)return;try{await navigator.clipboard.writeText(current.urls[urlIdx]);toast("Señal copiada: pegala en VLC")}catch{toast("No se pudo copiar")}};
-$("#bFx").onclick=()=>{fx=!fx;store.set("lmax20-fx",fx);$("#bFx").classList.toggle("active",fx);window.sceneResize&&window.sceneResize();toast(fx?"Efectos 3D completos":"Modo ahorro de batería")};
+$("#bFx").onclick=()=>{fx=!fx;store.set("lmax17-fx",fx);$("#bFx").classList.toggle("active",fx);window.sceneResize&&window.sceneResize();toast(fx?"Efectos 3D completos":"Modo ahorro de batería")};
 $("#bFx").classList.toggle("active",fx);
 $("#bExport").onclick=()=>{
  const l=channels.filter(c=>favs.includes(c.key));if(!l.length)return toast("Todavía no tenés favoritos");
@@ -486,11 +369,9 @@ $("#bExport").onclick=()=>{
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"audio/x-mpegurl"}));a.download="lmax-favoritos.m3u";a.click();toast("Favoritos exportados");
 };
 $("#hdOnly").onclick=e=>{hdOnly=!hdOnly;e.target.classList.toggle("active",hdOnly);render()};
-$("#more").onclick=more;
-const debouncedRender=debounce(render,180);
-$("#search").oninput=debouncedRender;$("#country").onchange=render;$("#sort").onchange=render;$("#refresh").onclick=load;
+$("#more").onclick=more;let sd;$("#search").oninput=()=>{clearTimeout(sd);sd=setTimeout(render,160)};$("#country").onchange=render;$("#sort").onchange=render;$("#refresh").onclick=load;
 document.querySelectorAll("[data-region]").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("[data-region]").forEach(x=>x.classList.remove("active"));b.classList.add("active");region=b.dataset.region;store.set("lmax20-region",region);
+ document.querySelectorAll("[data-region]").forEach(x=>x.classList.remove("active"));b.classList.add("active");region=b.dataset.region;
  tint={all:0x1d8a63,latam:0xc98a1d,europe:0x4a7be0,favorites:0xd64a7a,recent:0x8a5be0}[region];render()});
 
 /* ---------- atajos ---------- */
@@ -501,149 +382,64 @@ addEventListener("keydown",e=>{
  if(k==="/"){e.preventDefault();$("#search").focus()}
  else if(k==="f")$("#bFav").click();else if(k==="t")$("#bTheater").click();else if(k==="r")$("#bRetry").click();
  else if(k==="n"||e.key==="ArrowRight")step(1);else if(k==="p"||e.key==="ArrowLeft")step(-1);
+ else if(e.key==="+"||e.key==="="||e.key==="-"){const v=$("#player");v.volume=Math.min(1,Math.max(0,v.volume+(e.key==="-"?-.1:.1)));toast("Volumen "+Math.round(v.volume*100)+"%")}
+ else if(k==="b"){const c=channels.find(x=>x.key===prevKey);c?play(c):toast("No hay canal anterior")}
+ else if(k==="i")$("#bPip").click();
+ else if(k==="g")$("#bRand").click();
+ else if(k==="k"){const ks=["foot","news","movies"];setKind(ks[(ks.indexOf(kind)+1)%3]);go("channels")}
+ else if(k.length===1&&"123456".includes(k))go(["now","matches","comps","channels","countries","settings"][k-1]);
+ else if(k==="c"){compSlug=null;go("comps")}
  else if(k==="l"){const v=$("#player");document.fullscreenElement?document.exitFullscreen():v.requestFullscreen&&v.requestFullscreen()}
  else if(k==="x")$("#bBan").click();
  else if(k==="m"){const v=$("#player");v.muted=!v.muted;toast(v.muted?"Silenciado":"Sonido activado")}
- else if(e.key==="?")toast("/ buscar · F favorito · N/P canal · R otra señal · T teatro · M mute · L pantalla completa · X descartar");
+ else if(e.key==="?")$("#help").showModal();
 });
 
 function staticCards(id,names,cls,sub){
  const box=$(id);names.forEach((n,i)=>{const d=document.createElement("div");d.className="card nolead "+cls;d.style.setProperty("--d",i*40+"ms");
   const s=document.createElement("strong");s.textContent=n;const p=document.createElement("p");p.className="muted";p.textContent=sub;d.append(s,p);addTilt(d);box.append(d)})
 }
-staticCards("#leagues",["Liga Profesional Argentina","Brasileirão","Liga Uruguaya","Primera División de Chile","Liga BetPlay Colombia","Liga MX","LaLiga","Premier League","Bundesliga","Serie A","Ligue 1","Primeira Liga","Champions League","Europa League"],"","Competición destacada");
-
-/* ---------- curación, verificación, países, partidos ---------- */
+/* ---------- V18: curación, verificación, países, partidos ---------- */
 const RO={latam:0,europe:1,other:2},REGN={latam:"Latinoamérica",europe:"Europa · los más populares",other:"Otros canales populares"};
-const EUPOP=/sky sport|bt sport|tnt sport|bein|dazn|eleven|movistar|laliga|teledeporte|sport ?tv|canal\+|rmc sport|ziggo|espn|eurosport|rai sport|sportdigital|premier sports|champions/i;
-const LATB=/tyc|espn|fox sport|directv|dsports|win sport|gol ?tv|tnt sport|claro sport|sportv|premiere|dazn|vtv|deporte/i;
+const EUPOP=/sky sport|bt sport|tnt sport|bein|dazn|eleven|movistar|laliga|teledeporte|sport ?tv|canal\+|rmc sport|ziggo|espn|eurosport|rai sport|sportdigital|premier sports|champions|madrid tv|bar[cç]a tv|mutv|lfc tv|chelsea tv|benfica|sporting tv/i;
+const LATB=/tyc|espn|fox sport|directv|dsports|win sport|gol ?tv|tnt sport|claro sport|sportv|premiere|dazn|vtv|deporte|caliente|band sports|zapping|ol[eé]/i;
 function keep(c){const z=codes(c);if(z.some(x=>latam.includes(x)))return true;if(z.some(x=>europe.includes(x)))return EUPOP.test(c.name);return !z.length&&LATB.test(c.name)}
-function applyHealth(){channels=(set.hide?channelsAll.map(c=>({...c,urls:c.urls.filter(u=>!(health[u]&&health[u][0]===0))})).filter(c=>c.urls.length):channelsAll).filter(c=>!ban.includes(c.key))}
+function applyHealth(){channels=(set.hide?channelsAll.map(c=>({...c,urls:c.urls.filter(u=>!(health[u]&&health[u][0]===0)).sort((a,b)=>okU(b)-okU(a))})).filter(c=>c.urls.length):channelsAll).filter(c=>!ban.includes(c.key))}
 function setHc(t){$("#hcMini").textContent=t;$("#hc").textContent=t}
-
-/* Concurrencia limitada a 5 */
-const MAX_CONCURRENT=5;
 let hcRun=false,hcStop=false;
 async function verify(){
- setHc("La verificación automática de señales necesita un backend. En esta versión gratuita, el catálogo y la reproducción siguen disponibles; la comprobación de canales está pausada.");
+ if(hcRun){hcStop=true;return}
+ const now=Date.now(),TTL=6*36e5,todo=[],seen=new Set();
+ [...channelsAll].sort((a,b)=>(favs.includes(b.key)-favs.includes(a.key))||RO[a.reg]-RO[b.reg]).forEach(c=>c.urls.forEach(u=>{const h=health[u];if(!seen.has(u)&&(!h||now-h[1]>TTL)){seen.add(u);todo.push(u)}}));
+ if(!todo.length)return setHc("Señales verificadas hace menos de 6 h.");
+ hcRun=true;hcStop=false;$("#bVerify").textContent="■ Detener";$("#hcBar").hidden=false;$("#hcBar").max=todo.length;
+ let done=0,ok=0,dead=0,abort=false;
+ async function worker(){
+  while(todo.length&&!hcStop&&!abort){
+   const u=todo.shift();let r;
+   try{const pr=async()=>(await(await fetch(pxUrl(u).replace("/proxy","/check"))).json()).ok?1:0;r=await pr();if(!r)r=await pr()}catch{abort=true;break}
+   health[u]=[r,Date.now()];done++;r?ok++:dead++;
+   $("#hcBar").value=done;if(done%20===0){setHc("Verificando… "+done+" · activas "+ok+" · caídas "+dead);if(done%100===0)store.set("lmax18-health",health)}
+  }
+ }
+ await Promise.all(Array.from({length:24},worker));
+ $("#hcBar").hidden=true;hcRun=false;lastV=Date.now();store.set("lmax20-lastv",lastV);$("#bVerify").textContent="✔ Verificar señales";store.set("lmax18-health",health);
+ setHc(abort?"Abrí la app con el servidor local (python lmax_football_v18.py) para verificar.":"Verificación: "+ok+" activas, "+dead+" caídas"+(hcStop?" (detenida)":""));
+ build();drawSources();render();drawNow();if(!abort&&!hcStop)alert2("✔ Verificación terminada: "+ok+" señales activas");
 }
 $("#bVerify").onclick=verify;$("#sVerify").onclick=verify;
-function drawSet(){
- [["sHide","Ocultar canales caídos",set.hide],["sAuto","Verificar al abrir",set.auto],["sPreferHd","Preferir HD",set.preferHd]].forEach(([i,t,v])=>{$("#"+i).textContent=t+": "+(v?"sí":"no");$("#"+i).classList.toggle("active",!!v)});
-}
-function saveSet(){store.set("lmax20-set",set);drawSet()}
+function drawSet(){[["sHide","Ocultar canales caídos",set.hide],["sAuto","Verificar al abrir",set.auto]].forEach(([i,t,v])=>{$("#"+i).textContent=t+": "+(v?"sí":"no");$("#"+i).classList.toggle("active",!!v)})}
+function saveSet(){store.set("lmax18-set",set);drawSet()}
 $("#sHide").onclick=()=>{set.hide=set.hide?0:1;saveSet();build();render()};
 $("#sAuto").onclick=()=>{set.auto=set.auto?0:1;saveSet()};
-$("#sPreferHd").onclick=()=>{set.preferHd=set.preferHd?0:1;saveSet();build();render();toast(set.preferHd?"Señales HD primero":"Orden original de señales")};
-$("#sClear").onclick=()=>{health={};store.set("lmax20-health",health);build();render();toast("Verificaciones borradas")};
-$("#sBackup").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({favs,recents,teams,set,ban,plays})],{type:"application/json"}));a.download="lmax-copia.json";a.click()};
+$("#sClear").onclick=()=>{health={};store.set("lmax18-health",health);build();render();toast("Verificaciones borradas")};
+$("#sBackup").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({favs,recents,teams,set})],{type:"application/json"}));a.download="lmax-copia.json";a.click()};
 $("#sRestore").onclick=()=>$("#sFile").click();
-$("#sFile").onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());favs=d.favs||[];recents=d.recents||[];teams=d.teams||[];set=Object.assign(set,d.set||{});ban=d.ban||[];plays=d.plays||{};store.set("lmax20-favs",favs);store.set("lmax20-rec",recents);store.set("lmax20-teams",teams);store.set("lmax20-ban",ban);store.set("lmax20-plays",plays);saveSet();build();render();toast("Copia restaurada")}catch{toast("Archivo no válido")}};
+$("#sFile").onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());favs=d.favs||[];recents=d.recents||[];teams=d.teams||[];set=d.set||set;store.set("lmax17-favs",favs);store.set("lmax17-rec",recents);store.set("lmax18-teams",teams);saveSet();build();render();toast("Copia restaurada")}catch{toast("Archivo no válido")}};
 $("#sNotif").onclick=async()=>{if(!("Notification" in window))return toast("Tu navegador no soporta avisos");toast((await Notification.requestPermission())==="granted"?"Avisos activados":"Avisos bloqueados")};
 
-const flag=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
-function openCountry(code){region="all";document.querySelectorAll("[data-region]").forEach(x=>x.classList.toggle("active",x.dataset.region==="all"));$("#search").value="";$("#country").value=code&&[...$("#country").options].some(o=>o.value===code)?code:"";go("channels");render()}
-
-/* ---------- Matching inteligente con alias + normalización ---------- */
-const TEAM_ALIASES={
-  "river":["river plate","millonarios","gallinas","el mas grande"],
-  "boca":["boca juniors","xeneize","la mitad mas uno"],
-  "racing":["racing club","la academia"],
-  "independiente":["el rojo","independiente avellaneda"],
-  "san lorenzo":["el ciclon","san lorenzo de almagro"],
-  "huracan":["el globo"],
-  "velez":["velez sarsfield","el fortin"],
-  "estudiantes":["estudiantes de la plata","el pincha"],
-  "gimnasia":["gimnasia y esgrima","el lobo"],
-  "newells":["newells old boys","la lepra"],
-  "rosario central":["central","el canalla"],
-  "talleress":["talleres de cordoba","la t"],
-  "belgrano":["el pirata"],
-  "colon":["colon de santa fe","el sabalero"],
-  "union":["union de santa fe","el tatengue"],
-  "argentinos":["argentinos juniors","el bicho"],
-  "lanus":["el granate"],
-  "banfield":["el taladro"],
-  "defensa":["defensa y justicia","el halcon"],
-  "godoy cruz":["el tomba"],
-  "atletico tucuman":["el decano"],
-  "flamengo":["mengao","flamengo rj"],
-  "palmeiras":["verdao","palmeiras sp"],
-  "corinthians":["timao"],
-  "sao paulo":["tricolor paulista","sao paulo fc"],
-  "santos":["peixe"],
-  "gremio":["imortal tricolor"],
-  "internacional":["colorado","inter rs"],
-  "atletico mineiro":["galo","atletico mg"],
-  "cruzeiro":["raposa"],
-  "fluminense":["flu","tricolor carioca"],
-  "botafogo":["fogao"],
-  "vasco":["vasco da gama","gigante da colina"],
-  "real madrid":["madrid","merengues","blancos"],
-  "barcelona":["barca","culers"],
-  "atletico madrid":["atleti","colchoneros"],
-  "sevilla":["sevilla fc"],
-  "manchester city":["city","citizens"],
-  "manchester united":["united","red devils","man utd"],
-  "liverpool":["reds"],
-  "chelsea":["blues"],
-  "arsenal":["gunners"],
-  "tottenham":["spurs"],
-  "juventus":["juve","bianconeri"],
-  "inter":["inter milan","nerazzurri"],
-  "milan":["ac milan","rossoneri"],
-  "napoli":["partenopei"],
-  "roma":["as roma","giallorossi"],
-  "bayern":["bayern munich","bayern munchen"],
-  "dortmund":["bvb","borussia dortmund"],
-  "psg":["paris saint germain","paris sg"],
-  "benfica":["sl benfica","as aguias"],
-  "porto":["fc porto","dragoes"],
-  "sporting":["sporting cp","leoes"]
-};
-function expandTerms(name){
-  const n=normTxt(name);
-  const terms=new Set([n]);
-  // agregar palabras individuales largas
-  n.split(" ").filter(w=>w.length>2).forEach(w=>terms.add(w));
-  // alias
-  for(const [canon,aliases] of Object.entries(TEAM_ALIASES)){
-    if(n.includes(canon)||aliases.some(a=>n.includes(normTxt(a)))){
-      terms.add(canon);
-      aliases.forEach(a=>terms.add(normTxt(a)));
-    }
-  }
-  return [...terms];
-}
-function openForTeams(home,away,cc,league,kickoff){
-  const termsH=expandTerms(home), termsA=expandTerms(away);
-  const allTerms=[...termsH,...termsA];
-  const scored=channels.map(c=>{
-    const n=normTxt(c.name);
-    let score=0;
-    allTerms.forEach(t=>{
-      if(t.length<3)return;
-      if(n.includes(t))score+= t.split(" ").length>1 ? 6 : 3;
-    });
-    // bonus si el canal menciona la liga
-    if(league&&normTxt(c.name+" "+c.group).includes(normTxt(league).split(" ")[0]))score+=2;
-    return {c,score};
-  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score || a.c.name.localeCompare(b.c.name));
-
-  if(scored.length){
-    go("channels");
-    region="all";
-    document.querySelectorAll("[data-region]").forEach(x=>x.classList.toggle("active",x.dataset.region==="all"));
-    // poner en el buscador la mejor coincidencia corta
-    const best=scored[0].c.name.split(/[\s\-(]/)[0];
-    $("#search").value=best;
-    render();
-    toast(scored.length+" canal(es) posible(s) para "+home+" / "+away);
-    if(scored[0].score>=5)setTimeout(()=>play(scored[0].c),350);
-  }else{
-    openCountry(cc==="*"?"":cc);
-  }
-}
+const flag=c=>c.length===2?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0))):"🌎";
+function openCountry(code,k="foot"){kind=k;store.set("lmax22-kind",k);region="all";document.querySelectorAll("[data-region]").forEach(x=>x.classList.toggle("active",x.dataset.region==="all"));$("#search").value="";$("#country").value=code&&[...$("#country").options].some(o=>o.value===code)?code:"";go("channels");render()}
 function drawCountries(){
  const box=$("#countryGrid");box.replaceChildren();
  [["Latinoamérica",latam],["Europa",europe]].forEach(([t,list])=>{
@@ -652,11 +448,11 @@ function drawCountries(){
    const el=document.createElement("div");el.className="card nolead"+(n?"":" down");el.style.setProperty("--d",i*25+"ms");
    const s=document.createElement("strong");s.textContent=flag(code)+" "+(countrySources[code]||code);
    const p=document.createElement("p");p.className="muted";p.textContent=n+(n===1?" canal":" canales");
-   el.append(s,p);if(n){el.onclick=()=>openCountry(code);addTilt(el)}box.append(el)})});
+   el.append(s,p);if(n){el.onclick=()=>openCountry(code,"all");addTilt(el)}box.append(el)})});
 }
 
 const ESPN="https://site.api.espn.com/apis/site/v2/sports/soccer/",TSDB="https://www.thesportsdb.com/api/v1/json/3/eventsday.php?s=Soccer&d=";
-const LG=[["arg.1","Liga Profesional","AR"],["bra.1","Brasileirão","BR"],["mex.1","Liga MX","MX"],["col.1","Liga BetPlay","CO"],["chi.1","Primera Chile","CL"],["uru.1","Liga Uruguaya","UY"],["conmebol.libertadores","Copa Libertadores","*"],["conmebol.sudamericana","Copa Sudamericana","*"],["eng.1","Premier League","GB"],["esp.1","LaLiga","ES"],["ger.1","Bundesliga","DE"],["ita.1","Serie A","IT"],["fra.1","Ligue 1","FR"],["por.1","Primeira Liga","PT"],["uefa.champions","Champions League","*"],["uefa.europa","Europa League","*"]];
+const LG=[["arg.1","Liga Profesional","AR"],["bra.1","Brasileirão","BR"],["mex.1","Liga MX","MX"],["col.1","Liga BetPlay","CO"],["chi.1","Primera Chile","CL"],["uru.1","Liga Uruguaya","UY"],["conmebol.libertadores","Copa Libertadores","*"],["conmebol.sudamericana","Copa Sudamericana","*"],["eng.1","Premier League","GB"],["esp.1","LaLiga","ES"],["ger.1","Bundesliga","DE"],["ita.1","Serie A","IT"],["fra.1","Ligue 1","FR"],["por.1","Primeira Liga","PT"],["uefa.champions","Champions League","*"],["uefa.europa","Europa League","*"],["per.1","Liga 1 Perú","PE"],["ecu.1","LigaPro Ecuador","EC"],["par.1","Primera Paraguay","PY"],["ned.1","Eredivisie","NL"],["uefa.europa.conf","Conference League","*"],["eng.fa","FA Cup","GB"],["esp.copa_del_rey","Copa del Rey","ES"],["ger.dfb_pokal","DFB-Pokal","DE"],["ita.coppa_italia","Coppa Italia","IT"],["fifa.world","Copa del Mundo","*"],["conmebol.america","Copa América","*"],["usa.1","MLS","US"]];
 let matches=[],dayIdx=0,mFavOnly=false,mBusy=false;const reminders=new Set();
 const ymd=d=>d.toLocaleDateString("en-CA");
 const days=[...Array(8)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d});
@@ -664,23 +460,24 @@ async function fromEspn(){
  const a=ymd(days[0]).replace(/-/g,""),b=ymd(days[7]).replace(/-/g,"");
  return (await Promise.all(LG.map(l=>getJson(ESPN+l[0]+"/scoreboard?dates="+a+"-"+b+"&limit=300").then(j=>(j.events||[]).map(ev=>{
   const c=(ev.competitions||[])[0]||{},cp=c.competitors||[],H=cp.find(x=>x.homeAway==="home")||{},A=cp.find(x=>x.homeAway==="away")||{},st=(ev.status||{}).type||{};
-  return{t:new Date(ev.date),lg:l[1],cc:l[2],h:(H.team||{}).displayName||"?",a:(A.team||{}).displayName||"?",hs:H.score,as:A.score,state:st.state||"pre",det:st.shortDetail||""}
+  return{t:new Date(ev.date),lg:l[1],cc:l[2],slug:l[0],h:(H.team||{}).displayName||"?",a:(A.team||{}).displayName||"?",hl:(H.team||{}).logo,al:(A.team||{}).logo,hs:H.score,as:A.score,state:st.state||"pre",det:st.shortDetail||""}
  })).catch(()=>[])))).flat();
 }
 async function fromTsdb(){
  const ts=s=>new Date(/Z|\+/.test(s)?s:s+"Z");
  return (await Promise.all(days.map(d=>getJson(TSDB+ymd(d)).then(j=>(j.events||[]).map(e=>{const st=e.strStatus||"";
-  return{t:ts(e.strTimestamp||(e.dateEvent+"T"+(e.strTime||"00:00:00"))),lg:e.strLeague||"Fútbol",cc:"*",h:e.strHomeTeam||"?",a:e.strAwayTeam||"?",hs:e.intHomeScore,as:e.intAwayScore,state:/Finished|FT|AET|PEN/.test(st)?"post":(!st||/Not Started|NS/.test(st))?"pre":"in",det:st}
+  return{t:ts(e.strTimestamp||(e.dateEvent+"T"+(e.strTime||"00:00:00"))),lg:e.strLeague||"Fútbol",cc:"*",h:e.strHomeTeam||"?",a:e.strAwayTeam||"?",hl:e.strHomeTeamBadge,al:e.strAwayTeamBadge,hs:e.intHomeScore,as:e.intAwayScore,state:/Finished|FT|AET|PEN/.test(st)?"post":(!st||/Not Started|NS/.test(st))?"pre":"in",det:st}
  })).catch(()=>[])))).flat();
 }
 async function loadMatches(){
  if(mBusy)return;mBusy=true;$("#mInfo").textContent="Buscando partidos…";
  let m=await fromEspn(),src="ESPN";
  if(!m.length){m=await fromTsdb();src="TheSportsDB"}
- matches=m.filter(x=>x.t>=days[0]).sort((a,b)=>a.t-b.t);
+ const old=new Map(matches.map(x=>[x.t+"|"+x.h,x]));matches=m.filter(x=>x.t>=days[0]).sort((a,b)=>a.t-b.t);notifyChanges(old);
  $("#mInfo").textContent=matches.length?"Datos: "+src+" · actualizado "+new Date().toLocaleTimeString():"No se pudieron cargar partidos. Revisá tu conexión.";
  {const sl=$("#mLg"),cv=sl.value;sl.replaceChildren(new Option("Todas las ligas",""));[...new Set(matches.map(m=>m.lg))].sort().forEach(l=>sl.add(new Option(l,l)));sl.value=cv}
- mBusy=false;drawDays();drawMatches();
+ if(!matches.some(m=>ymd(m.t)===ymd(days[dayIdx]))){const i=days.findIndex(d=>matches.some(m=>ymd(m.t)===ymd(d)));if(i>=0)dayIdx=i}
+ mBusy=false;drawDays();drawMatches();drawNow();
 }
 function drawDays(){
  const box=$("#days");box.replaceChildren();
@@ -689,52 +486,52 @@ function drawDays(){
   const sm=document.createElement("small");sm.textContent=matches.filter(m=>ymd(m.t)===ymd(d)).length;b.append(sm);
   b.onclick=()=>{dayIdx=i;drawDays();drawMatches()};box.append(b)});
 }
-const mine=n=>teams.includes(n.toLowerCase());
+const mine=n=>{const l=n.toLowerCase();return teams.some(t=>l===t||(t.length>3&&l.includes(t)))};
 function remind(m,btn){
  const ms=m.t-Date.now()-6e5;if(ms<0)return toast("Empieza en menos de 10 minutos");
  reminders.add(m.t+m.h);btn.textContent="⏰ Aviso listo";
- setTimeout(()=>{const t=m.h+" vs "+m.a+" empieza en 10 minutos";toast(t);if("Notification" in window&&Notification.permission==="granted")new Notification("LMAX FOOTBALL",{body:t})},ms);
+ setTimeout(()=>{const t=m.h+" vs "+m.a+" empieza en 10 minutos";toast(t);if("Notification" in window&&Notification.permission==="granted")new Notification("LMAX",{body:t})},ms);
  toast("Te aviso 10 min antes (con esta pestaña abierta)");
 }
-function drawMatches(){
+function drawMatches(){drawMine();
  const box=$("#matches");box.replaceChildren();
  const q=$("#mq").value.toLowerCase(),d=days[dayIdx];
  const list=matches.filter(m=>ymd(m.t)===ymd(d)&&(m.h+" "+m.a+" "+m.lg).toLowerCase().includes(q)&&(!mFavOnly||mine(m.h)||mine(m.a))&&(!mLiveOnly||m.state==="in")&&(!$("#mLg").value||m.lg===$("#mLg").value));
+ list.sort((a,b)=>a.lg.localeCompare(b.lg)||a.t-b.t);
  if(!list.length){const p=document.createElement("p");p.className="muted";p.textContent="No hay partidos para este día con esos filtros.";box.append(p);return}
  let lg="";
  list.forEach((m,i)=>{
-  if(m.lg!==lg){lg=m.lg;const h=document.createElement("h3");h.className="sec";h.textContent=lg;box.append(h)}
+  if(m.lg!==lg){lg=m.lg;const h=document.createElement("h3");h.className="sec";h.textContent=lg+" ›";if(m.slug){h.style.cursor="pointer";h.title="Ver competición";const sl=m.slug;h.onclick=()=>openComp(sl)}box.append(h)}
   const r=document.createElement("div");r.className="match panel"+(m.state==="in"?" liveM":"")+(mine(m.h)||mine(m.a)?" mine":"");r.style.setProperty("--d",Math.min(i,20)*30+"ms");
   const w=document.createElement("span"),mins=Math.round((m.t-Date.now())/6e4);w.className="when";
   w.textContent=m.state==="in"?"EN VIVO "+m.det:m.state==="post"?"Final":(mins>0&&mins<180?"en "+mins+" min":m.t.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}));
-  const team=n=>{const b=document.createElement("button");b.className="team"+(mine(n)?" on":"");b.textContent=(mine(n)?"★ ":"")+n;
-   b.onclick=()=>{const k=n.toLowerCase();teams=teams.includes(k)?teams.filter(x=>x!==k):[...teams,k];store.set("lmax20-teams",teams);toast(teams.includes(k)?"Siguiendo a "+n:"Dejaste de seguir a "+n);drawMatches()};return b};
+  const team=(n,lg)=>{const b=document.createElement("button");b.className="team"+(mine(n)?" on":"");if(lg){const im=document.createElement("img");im.src=lg;im.alt="";im.className="crest";im.onerror=()=>im.remove();b.append(im)}b.append((mine(n)?"★ ":"")+n);
+   b.onclick=()=>{const k=n.toLowerCase();teams=teams.includes(k)?teams.filter(x=>x!==k):[...teams,k];store.set("lmax18-teams",teams);toast(teams.includes(k)?"Siguiendo a "+n:"Dejaste de seguir a "+n);drawMatches()};return b};
   const sc=document.createElement("b");sc.textContent=m.state==="pre"?"vs":(m.hs??"-")+" - "+(m.as??"-");
-  const tv=document.createElement("button");tv.textContent="📺 Canales";tv.onclick=()=>openForTeams(m.h,m.a,m.cc,m.lg,m.t);
+  const tv=document.createElement("button");tv.textContent="📺 Canales";tv.onclick=()=>openCountry(m.cc==="*"?"":m.cc);
   const rm=document.createElement("button");rm.textContent=reminders.has(m.t+m.h)?"⏰ Aviso listo":"⏰ Avisarme";rm.disabled=m.state!=="pre";rm.onclick=()=>remind(m,rm);
-  r.append(w,team(m.h),sc,team(m.a),tv,rm);box.append(r)});
+  r.append(w,team(m.h,m.hl),sc,team(m.a,m.al),tv,rm);box.append(r)});
 }
-function go(v){
+function go(v){let nv=v;if(v==="foot"||v==="news"||v==="movies"){setKind(v);v="channels"}if(v==="channels"&&nv==="channels")nv=kind==="all"?"foot":kind;
  document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
- document.querySelectorAll("[data-go]").forEach(b=>b.classList.toggle("active",b.dataset.go===v));
- if(v==="settings")drawStats();if(v==="countries")drawCountries();if(v==="matches"&&!matches.length)loadMatches();scrollTo({top:0});
+ document.querySelectorAll("[data-go]").forEach(b=>b.classList.toggle("active",b.dataset.go===nv));
+ if(v==="settings"){drawStats();drawTeams()}if(v==="comps")showComp();if(v==="countries")drawCountries();if((v==="matches"||v==="now")&&!matches.length)loadMatches();if(v==="now")drawNow();scrollTo({top:0});
 }
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
-const debouncedMatches=debounce(drawMatches,180);
-$("#mq").oninput=debouncedMatches;$("#mFav").onclick=e=>{mFavOnly=!mFavOnly;e.target.classList.toggle("active",mFavOnly);drawMatches()};
-setInterval(()=>{if(!document.querySelector('[data-view="matches"]').hidden)loadMatches()},120000);
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{if(b.dataset.go==="comps")compSlug=null;go(b.dataset.go)});
+$("#mq").oninput=drawMatches;$("#mFav").onclick=e=>{mFavOnly=!mFavOnly;e.target.classList.toggle("active",mFavOnly);drawMatches()};
+setInterval(()=>{if(!document.querySelector('[data-view="matches"]').hidden||!document.querySelector('[data-view="now"]').hidden)loadMatches()},120000);
 drawSet();
-
-/* ---------- premium + resto ---------- */
+/* ---------- V19 ---------- */
+let ban=store.get("lmax19-ban",[]),plays=store.get("lmax19-plays",{}),mLiveOnly=false;
 [["ESPN","https://www.espn.com"],["TNT Sports","https://www.tntsports.com"],["FOX Sports","https://www.foxsports.com"],["DirecTV Sports","https://www.directv.com.ar"],["DAZN","https://www.dazn.com"],["beIN Sports","https://www.beinsports.com"],["Sky Sports","https://www.skysports.com"],["Canal+ Sport","https://www.canalplus.com"],["Movistar Plus+","https://www.movistarplus.es"],["GolTV",""]].forEach(([n,u],i)=>{
  const d=document.createElement(u?"a":"div");d.className="card nolead premium";d.style.setProperty("--d",i*40+"ms");
  if(u){d.href=u;d.target="_blank";d.rel="noopener noreferrer"}
  const st=document.createElement("strong");st.textContent=n;const pp=document.createElement("p");pp.className="muted";pp.textContent=u?"Servicio de pago · abrir sitio oficial":"Servicio de pago · consultá a tu operador";
  d.append(st,pp);addTilt(d);$("#premium").append(d)});
-$("#bBan").onclick=()=>{if(!current)return toast("Elegí un canal primero");const n=current.name;ban.push(current.key);store.set("lmax20-ban",ban);
- $("#player").pause();if(hls){try{hls.destroy()}catch{}hls=null}current=null;playing=false;$("#playing").textContent="Descartado: "+n+" (se restaura en Ajustes).";clearQualityBar();build();render();toast("Canal descartado")};
-const pv=$("#player");pv.volume=store.get("lmax20-vol",1);pv.muted=store.get("lmax20-mute",false);
-pv.addEventListener("volumechange",()=>{store.set("lmax20-vol",pv.volume);store.set("lmax20-mute",pv.muted)});
+$("#bBan").onclick=()=>{if(!current)return toast("Elegí un canal primero");const n=current.name;ban.push(current.key);store.set("lmax19-ban",ban);
+ $("#player").pause();if(hls){hls.destroy();hls=null}current=null;playing=false;$("#playing").textContent="Descartado: "+n+" (se restaura en Ajustes).";build();render();toast("Canal descartado")};
+const pv=$("#player");pv.volume=store.get("lmax19-vol",1);pv.muted=store.get("lmax19-mute",false);
+pv.addEventListener("volumechange",()=>{store.set("lmax19-vol",pv.volume);store.set("lmax19-mute",pv.muted)});
 new IntersectionObserver(([e])=>{const st=$(".stage");
  if(!e.isIntersecting&&current&&!document.body.classList.contains("theater")){if(!st.classList.contains("mini")){st.style.minHeight=st.offsetHeight+"px";st.classList.add("mini")}}
  else{st.classList.remove("mini");st.style.minHeight=""}}).observe($(".stage"));
@@ -747,17 +544,229 @@ $("#mIcs").onclick=()=>{
 };
 function drawStats(){
  const sg=channelsAll.reduce((a,c)=>a+c.urls.length,0),dead=Object.values(health).filter(h=>h[0]===0).length,pl=Object.values(plays).reduce((a,b)=>a+b,0);
- $("#stats").textContent=channelsAll.length+" canales · "+sg+" señales · "+dead+" caídas conocidas · "+ban.length+" descartados · "+pl+" reproducciones tuyas";
+ $("#stats").textContent=["foot","news","movies"].map(k=>({foot:"⚽ ",news:"📰 ",movies:"🎬 "}[k])+channelsAll.filter(c=>c.kind===k).length).join(" · ")+" — "+channelsAll.length+" canales · "+sg+" señales · "+dead+" caídas conocidas · "+ban.length+" descartados · "+pl+" reproducciones tuyas · "+Math.round(watched/60)+" min vistos · "+px.size+" señales por proxy"+(lastV?" · última verificación: "+new Date(lastV).toLocaleString():"");
  $("#sUnban").textContent="Restaurar descartados ("+ban.length+")";
 }
-$("#sUnban").onclick=()=>{ban=[];store.set("lmax20-ban",ban);build();render();drawStats();toast("Canales restaurados")};
-$("#sClearRec").onclick=()=>{recents=[];store.set("lmax20-rec",recents);render();toast("Recientes borrados")};
+$("#sUnban").onclick=()=>{ban=[];store.set("lmax19-ban",ban);build();render();drawStats();toast("Canales restaurados")};
+$("#sClearRec").onclick=()=>{recents=[];store.set("lmax17-rec",recents);render();toast("Recientes borrados")};
 const applyCompact=()=>{document.body.classList.toggle("compact",!!set.compact);$("#sCompact").textContent="Vista compacta: "+(set.compact?"sí":"no");$("#sCompact").classList.toggle("active",!!set.compact)};
 $("#sCompact").onclick=()=>{set.compact=set.compact?0:1;saveSet();applyCompact()};applyCompact();
 const ACC=["#ffc94a","#3ddc97","#5aa9ff","#ff6fa8"];
-function setAcc(c){document.documentElement.style.setProperty("--amber",c);store.set("lmax20-acc",c)}
+function setAcc(c){document.documentElement.style.setProperty("--amber",c);store.set("lmax19-acc",c)}
 ACC.forEach(c=>{const b=document.createElement("button");b.style.cssText="width:34px;height:34px;padding:0;background:"+c;b.setAttribute("aria-label","Color "+c);b.onclick=()=>setAcc(c);$("#accents").append(b)});
-setAcc(store.get("lmax20-acc",ACC[0]));
-document.querySelectorAll("[data-region]").forEach(b=>b.classList.toggle("active",b.dataset.region===region));
-load();setInterval(load,900000);go("matches");
+setAcc(store.get("lmax19-acc",ACC[0]));
+/* ---------- V20 ---------- */
+let prevKey=null,vOnly=false,sleepT=null,sleepI=0,stallT=null,startView="now";
+const SLEEP=[0,30,60,90];
+$("#bSleep").onclick=()=>{sleepI=(sleepI+1)%SLEEP.length;const m=SLEEP[sleepI];clearTimeout(sleepT);
+ if(m)sleepT=setTimeout(()=>{pv.pause();toast("Temporizador: reproducción detenida")},m*6e4);
+ $("#bSleep").textContent="⏾ Dormir"+(m?" "+m+" min":"");toast(m?"Se detiene en "+m+" minutos":"Temporizador apagado")};
+$("#bShot").onclick=()=>{if(!pv.videoWidth)return toast("No hay imagen para capturar");
+ try{const c=document.createElement("canvas");c.width=pv.videoWidth;c.height=pv.videoHeight;c.getContext("2d").drawImage(pv,0,0);
+  c.toBlob(b=>{if(!b)return toast("Este canal no permite capturas");const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="captura.png";a.click()})}
+ catch{toast("Este canal no permite capturas")}};
+$("#bRand").onclick=()=>{const ok=view.filter(c=>c.urls.some(u=>health[u]&&health[u][0]===1)),l=ok.length?ok:view;
+ if(!l.length)return toast("No hay canales con esos filtros");play(l[Math.floor(Math.random()*l.length)])};
+$("#vOnly").onclick=e=>{vOnly=!vOnly;e.target.classList.toggle("active",vOnly);render()};
+$("#bHelp").onclick=()=>$("#help").showModal();
+pv.addEventListener("waiting",()=>{clearTimeout(stallT);stallT=setTimeout(()=>{toast("Sin imagen hace 15 s, probando otra señal");fail()},15000)});
+["playing","canplay","pause","emptied"].forEach(ev=>pv.addEventListener(ev,()=>clearTimeout(stallT)));
+pv.addEventListener("loadedmetadata",()=>{if(pv.videoHeight)$("#playing").append(" · "+pv.videoWidth+"×"+pv.videoHeight)});
+pv.addEventListener("playing",()=>{if(current)document.title="▶ "+current.name+" · LMAX";
+ if("mediaSession" in navigator&&current){try{navigator.mediaSession.metadata=new MediaMetadata({title:current.name,artist:"LMAX",artwork:current.logo?[{src:current.logo}]:[]});
+  navigator.mediaSession.setActionHandler("nexttrack",()=>step(1));navigator.mediaSession.setActionHandler("previoustrack",()=>step(-1))}catch{}}});
+pv.addEventListener("pause",()=>{document.title="LMAX"});
+function drawMine(){
+ const td=matches.filter(m=>ymd(m.t)===ymd(days[0])&&m.state!=="post"&&(mine(m.h)||mine(m.a)));
+ $("#mineToday").textContent=td.length?"★ Hoy juegan tus equipos: "+td.map(m=>m.h+" vs "+m.a+" ("+m.t.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+")").join(" · "):"";
+}
+addEventListener("offline",()=>toast("Sin conexión a internet"));
+addEventListener("online",()=>{toast("Conexión recuperada");load()});
+{const u=store.get("lmax20-ui",{});
+ if(u.sort)$("#sort").value=u.sort;
+ if(u.region){region=u.region;document.querySelectorAll("[data-region]").forEach(x=>x.classList.toggle("active",x.dataset.region===region))}
+ if(u.hd){hdOnly=true;$("#hdOnly").classList.add("active")}
+ if(u.v){vOnly=true;$("#vOnly").classList.add("active")}
+ if(u.view)startView=u.view}
+addEventListener("beforeunload",()=>{const v=document.querySelector("[data-view]:not([hidden])");store.set("lmax20-ui",{sort:$("#sort").value,region,hd:hdOnly,v:vOnly,view:v?v.dataset.view:"matches"})});
+/* ---------- V21 ---------- */
+latam.push("LATAM","SAM","CAM","CAR");
+Object.assign(countrySources,{LATAM:"Latinoamérica (regional)",SAM:"Sudamérica (regional)",CAM:"Centroamérica (regional)",CAR:"Caribe (regional)"});
+srcOn={spa:1,por:1,cats:1,...srcOn};
+let lastV=store.get("lmax20-lastv",0),watched=store.get("lmax20-watch",0),enhI=0;
+{const lim=Date.now()-6048e5;for(const u in health)if(!health[u]||health[u][1]<lim)delete health[u];store.set("lmax18-health",health)}
+const alert2=t=>{toast(t);if(!set.quiet&&"Notification" in window&&Notification.permission==="granted")new Notification("LMAX",{body:t})};
+function notifyChanges(old){if(!old.size)return;
+ matches.forEach(m=>{if(!(mine(m.h)||mine(m.a)))return;const o=old.get(m.t+"|"+m.h);if(!o)return;
+  if(o.state==="pre"&&m.state==="in")alert2("▶ ¡Empezó "+m.h+" vs "+m.a+"!");
+  else if(m.state==="in"&&(o.hs!==m.hs||o.as!==m.as))alert2("⚽ Gol: "+m.h+" "+m.hs+" - "+m.as+" "+m.a)})}
+function fmtCd(ms){if(ms<=0)return "ya empieza";const s=Math.floor(ms/1e3),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+"h ":"")+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")}
+function matchRow(m){
+ const r=document.createElement("div");r.className="match panel"+(m.state==="in"?" liveM":"")+(mine(m.h)||mine(m.a)?" mine":"");r.style.gridTemplateColumns="130px 1fr auto auto";
+ const w=document.createElement("span");w.className="when";
+ if(m.state==="in")w.textContent="EN VIVO "+m.det;else if(m.state==="post")w.textContent="Final · "+m.t.toLocaleDateString([],{day:"numeric",month:"short"});else{w.className+=" cd";w.dataset.t=m.t.getTime();w.textContent=fmtCd(m.t-Date.now())}
+ const t=document.createElement("span");t.textContent=m.h+(m.state!=="pre"?"  "+(m.hs??0)+" - "+(m.as??0)+"  ":"  vs  ")+m.a+" · "+m.lg;
+ const tv=document.createElement("button");tv.textContent="📺 Canales";tv.onclick=()=>openCountry(m.cc==="*"?"":m.cc);
+ const rm=document.createElement("button");rm.textContent="⏰ Avisarme";rm.disabled=m.state!=="pre";rm.onclick=()=>remind(m,rm);
+ r.append(w,t,tv,rm);return r}
+function drawNow(){
+ const n=Date.now(),live=matches.filter(m=>m.state==="in"),soon=matches.filter(m=>m.state==="pre"&&m.t-n>0&&m.t-n<=6e5),later=matches.filter(m=>m.state==="pre"&&m.t-n>6e5&&m.t-n<=108e5);
+ $("#liveN").textContent=live.length?"("+live.length+")":"";
+ const note=(b,t)=>{const p=document.createElement("p");p.className="muted";p.textContent=t;b.append(p)};
+ const fill=(id,l,msg)=>{const b=$(id);b.replaceChildren();if(!l.length)note(b,msg);l.slice(0,12).forEach(m=>b.append(matchRow(m)))};
+ fill("#nowComp",matches.filter(m=>cfav.includes(m.slug)&&ymd(m.t)===ymd(new Date())&&m.state!=="post"),"Marcá ★ torneos en Competiciones para verlos acá.");fill("#nowLive",live,"No hay partidos en juego ahora.");fill("#nowSoon",soon,"Nada arranca en los próximos 10 minutos.");fill("#nowLater",later,"No hay más partidos en las próximas 3 horas.");
+ const nx=matches.find(m=>m.state==="pre"&&m.t>n),nb=$("#nextBox");nb.replaceChildren();
+ if(nx){const a=document.createElement("span");a.className="muted";a.textContent="Próximo partido: "+nx.h+" vs "+nx.a+" · "+nx.lg;const b=document.createElement("b");b.className="cd";b.dataset.t=nx.t.getTime();b.textContent=fmtCd(nx.t-n);nb.append(a,document.createElement("br"),b)}
+ else note(nb,matches.length?"No hay más partidos programados.":"Cargando partidos…");
+ const ch=$("#nowCh");ch.replaceChildren();const ok=channels.filter(c=>c.urls.some(u=>health[u]&&health[u][0]===1));
+ [...ok.filter(c=>favs.includes(c.key)),...ok.filter(c=>!favs.includes(c.key)&&c.reg==="latam"&&c.kind==="foot")].slice(0,8).forEach((c,i)=>ch.append(card(c,i)));
+ {const mv=$("#nowMov");mv.replaceChildren();const ml=channels.filter(c=>c.kind==="movies").sort((a,b)=>okc(b)-okc(a));ml.slice(0,4).forEach((c,i)=>mv.append(card(c,i)));if(!ml.length)note(mv,"Sin canales de series y películas por ahora.")}
+ {const nw=$("#nowNews");nw.replaceChildren();const ar=channels.filter(c=>c.kind==="news"&&codes(c).includes("AR")).sort((a,b)=>okc(b)-okc(a));ar.slice(0,4).forEach((c,i)=>nw.append(card(c,i)));if(!ar.length)note(nw,"Sin canales de noticias de Argentina por ahora.")}
+ if(!ch.children.length)note(ch,"Cuando termine la verificación vas a ver acá canales listos para reproducir.");
+}
+setInterval(()=>document.querySelectorAll(".cd").forEach(e=>{e.textContent=fmtCd(+e.dataset.t-Date.now())}),1000);
+function afterPlay(c,idx){const s=$("#sigSel");s.replaceChildren();c.urls.forEach((u,i)=>s.add(new Option("Señal "+(i+1)+"/"+c.urls.length,i)));s.value=idx;s.hidden=c.urls.length<2}
+$("#sigSel").onchange=e=>current&&play(current,+e.target.value);
+function drawFavBar(){const b=$("#favBar");b.replaceChildren();channels.filter(c=>favs.includes(c.key)).slice(0,10).forEach(c=>{const x=document.createElement("button");x.className="chip chipfav";x.textContent="★ "+c.name;x.onclick=()=>play(c);b.append(x)});recents.map(k=>channels.find(c=>c.key===k)).filter(c=>c&&!favs.includes(c.key)).slice(0,5).forEach(c=>{const x=document.createElement("button");x.className="chip chipfav";x.textContent="🕘 "+c.name;x.onclick=()=>play(c);b.append(x)})}
+$("#bFit").onclick=()=>{pv.classList.toggle("fill");toast(pv.classList.contains("fill")?"Llenar pantalla":"Ajustar al marco")};
+const ENH=["","saturate(1.3) contrast(1.08)","brightness(1.15) contrast(1.15)","grayscale(1)"];
+$("#bEnh").onclick=()=>{enhI=(enhI+1)%ENH.length;pv.style.filter=ENH[enhI];toast(["Realce apagado","Realce de color","Realce de brillo","Blanco y negro"][enhI])};
+pv.ondblclick=()=>document.fullscreenElement?document.exitFullscreen():pv.requestFullscreen&&pv.requestFullscreen();
+setInterval(()=>{if(!pv.paused&&!pv.ended){watched++;if(watched%30===0)store.set("lmax20-watch",watched)}},1000);
+$("#sExpV").onclick=()=>{const l=channels.filter(c=>c.urls.some(u=>health[u]&&health[u][0]===1));if(!l.length)return toast("Todavía no hay canales verificados");
+ const t="#EXTM3U\n"+l.map(c=>'#EXTINF:-1 tvg-logo="'+c.logo+'" group-title="'+(KIND[c.kind]||"")+" · "+REGN[c.reg]+'",'+c.name+"\n"+c.urls.find(u=>health[u]&&health[u][0]===1)).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"audio/x-mpegurl"}));a.download="lmax-verificados.m3u";a.click();toast(l.length+" canales exportados")};
+$("#mCopy").onclick=async()=>{const d=days[dayIdx],l=matches.filter(m=>ymd(m.t)===ymd(d));if(!l.length)return toast("No hay partidos este día");
+ const t="⚽ Partidos del "+d.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"})+"\n"+l.slice(0,30).map(m=>m.t.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+" "+m.h+" vs "+m.a+" ("+m.lg+")").join("\n");
+ try{await navigator.clipboard.writeText(t);toast("Resumen copiado")}catch{toast("No se pudo copiar")}};
+addEventListener("scroll",()=>{$("#toTop").hidden=window.scrollY<800},{passive:true});$("#toTop").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+const applyUi=()=>{document.body.classList.toggle("big",!!set.big);document.body.classList.toggle("calm",!!set.calm);
+ [["sBig","Texto grande",set.big],["sCalm","Modo calmo",set.calm]].forEach(([i,t,v])=>{$("#"+i).textContent=t+": "+(v?"sí":"no");$("#"+i).classList.toggle("active",!!v)})};
+$("#sBig").onclick=()=>{set.big=set.big?0:1;saveSet();applyUi()};$("#sCalm").onclick=()=>{set.calm=set.calm?0:1;saveSet();applyUi()};applyUi();
+const tick=()=>{$("#clock").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})};tick();setInterval(tick,1000);
+/* ---------- V22: noticias, cine y series ---------- */
+let kind=store.get("lmax22-kind","foot"),sub="all";
+const KIND={foot:"⚽ Fútbol",news:"📰 Noticias",movies:"🎬 Series y películas"};
+const NEWSG=/news|noticias|not[ií]cias|informaci[oó]n/i,NEWSN=/\b(tn|c5n|a24|ln\+|canal 26|cr[oó]nica|todo noticias|telef[eé] noticias|am[eé]rica noticias|infobae|ip noticias)\b/i;
+const INTL=/\bcnn\b|\bbbc\b|\bdw\b|deutsche welle|france ?24|euronews|al ?jazeera|sky news|\bnhk\b|telesur|bloomberg/i;
+const MOVG=/movie|pel[ií]cula|cine|film|series|serie|novela|telenovela|classic|comedy/i,MOVN=/\bcine\b|pel[ií]culas|movies?|\bseries\b|novelas?|cinema|films?/i;
+const PAID=/\b(hbo|max|netflix|star\+?|starz|showtime|cinemax|disney|paramount\+|prime video|apple tv|amc\+|hot ?go|cinecanal|golden (premier|edge|plus)|tcm|axn|warner|studio universal|sony|lifetime|tnt|a&e|space|fox (premium|cinema))\b|sky cinema|movistar (estrenos|cine|series)|canal\+ ?(cin|s[eé]ries)/i;
+function kindOf(c){
+ const z=codes(c),g=c.group||"",nm=c.name,lat=z.some(x=>latam.includes(x));
+ if(isFootball(c)&&keep(c))return "foot";
+ if(NEWSG.test(g)||NEWSN.test(nm))return(z.includes("AR")||lat||INTL.test(nm))?"news":null;
+ if(MOVG.test(g)||MOVN.test(nm)){if(PAID.test(nm))return null;return(lat||!z.length||c.src==="spa"||c.src==="por")?"movies":null}
+ return null;
+}
+function subOk(c){if(kind!=="news"||sub==="all")return true;const z=codes(c);return sub==="ar"?z.includes("AR"):sub==="latam"?z.some(x=>latam.includes(x)):!z.some(x=>latam.includes(x))}
+function setKind(k){kind=k;sub=k==="news"?"ar":"all";store.set("lmax22-kind",k);$("#country").value="";render()}
+const okc=c=>c.urls.some(u=>health[u]&&health[u][0]===1)?1:0;
+function drawKinds(){
+ const kb=$("#kinds");kb.replaceChildren();
+ [...Object.entries(KIND),["all","Todos"]].forEach(([k,t])=>{const b=document.createElement("button");b.className="chip"+(kind===k?" on":"");b.textContent=t;
+  const sm=document.createElement("small");sm.textContent=k==="all"?channels.length:channels.filter(c=>c.kind===k).length;b.append(sm);b.onclick=()=>setKind(k);kb.append(b)});
+ const sb=$("#subs");sb.replaceChildren();
+ if(kind==="news")[["ar","🇦🇷 Argentina"],["latam","Latinoamérica"],["intl","Internacional"],["all","Todas"]].forEach(([k,t])=>{const b=document.createElement("button");b.className="chip"+(sub===k?" on":"");b.textContent=t;b.onclick=()=>{sub=k;render()};sb.append(b)});
+}
+/* ---------- V23: proxy, competiciones, buscador, tema ---------- */
+const px=new Set(store.get("lmax23-px",[]));
+const okU=u=>health[u]&&health[u][0]===1?1:0;
+let compSlug=null,compTab="m",cfav=store.get("lmax23-cfav",[]);const compCache={};
+function skeleton(box,n){box.replaceChildren();for(let i=0;i<n;i++){const d=document.createElement("div");d.className="skel";box.append(d)}}
+const note2=(b,t)=>{const p=document.createElement("p");p.className="muted";p.textContent=t;b.append(p)};
+const CG=[["Latinoamérica",["arg.1","bra.1","mex.1","col.1","chi.1","uru.1","per.1","ecu.1","par.1","conmebol.libertadores","conmebol.sudamericana"]],["Europa",["eng.1","esp.1","ger.1","ita.1","fra.1","por.1","ned.1","uefa.champions","uefa.europa","uefa.europa.conf","eng.fa","esp.copa_del_rey","ger.dfb_pokal","ita.coppa_italia"]],["Selecciones y otros",["fifa.world","conmebol.america","usa.1"]]];
+function drawComps(){
+ const box=$("#compList");box.replaceChildren();
+ CG.forEach(([t,sl])=>{const h=document.createElement("h3");h.className="sec";h.textContent=t;box.append(h);const g=document.createElement("div");g.className="grid";box.append(g);
+  [...sl].sort((a,b)=>cfav.includes(b)-cfav.includes(a)).forEach((slug,i)=>{const l=LG.find(x=>x[0]===slug);if(!l)return;
+   const el=document.createElement("div");el.className="card nolead";el.tabIndex=0;el.style.setProperty("--d",i*30+"ms");
+   const s=document.createElement("strong");s.textContent="🏆 "+l[1];const p=document.createElement("p");p.className="muted";p.textContent=matches.filter(m=>m.slug===slug).length+" partidos esta semana";
+   const st=document.createElement("button");st.className="star"+(cfav.includes(slug)?" on":"");st.textContent="★";st.setAttribute("aria-label","Competición favorita");
+   st.onclick=e=>{e.stopPropagation();cfav=cfav.includes(slug)?cfav.filter(x=>x!==slug):[...cfav,slug];store.set("lmax23-cfav",cfav);drawComps()};
+   el.append(st,s,p);el.onclick=()=>openComp(slug);el.onkeydown=e=>{if(e.key==="Enter")openComp(slug)};addTilt(el);g.append(el)})});
+}
+function setTabs(){$("#compM").classList.toggle("active",compTab==="m");$("#compT").classList.toggle("active",compTab==="t")}
+function openComp(slug){compSlug=slug;compTab="m";setTabs();go("comps")}
+const evOf=l=>ev=>{const c=(ev.competitions||[])[0]||{},cp=c.competitors||[],H=cp.find(x=>x.homeAway==="home")||{},A=cp.find(x=>x.homeAway==="away")||{},st=(ev.status||{}).type||{};
+ return{t:new Date(ev.date),lg:l[1],cc:l[2],slug:l[0],h:(H.team||{}).displayName||"?",a:(A.team||{}).displayName||"?",hs:H.score,as:A.score,state:st.state||"pre",det:st.shortDetail||""}};
+async function compData(slug){
+ const c=compCache[slug];if(c&&Date.now()-c.t<12e4)return c;
+ const a=new Date(),b=new Date();a.setDate(a.getDate()-10);b.setDate(b.getDate()+21);const f=d=>ymd(d).replace(/-/g,"");
+ const [sb,st]=await Promise.all([getJson(ESPN+slug+"/scoreboard?dates="+f(a)+"-"+f(b)+"&limit=400").catch(()=>null),getJson("https://site.api.espn.com/apis/v2/sports/soccer/"+slug+"/standings").catch(()=>null)]);
+ const l=LG.find(x=>x[0]===slug),groups=[],walk=n=>{if(!n)return;if(n.standings&&n.standings.entries)groups.push({name:n.name||"",rows:n.standings.entries});(n.children||[]).forEach(walk)};walk(st);
+ const ev=((sb&&sb.events)||[]).map(evOf(l)).sort((x,y)=>x.t-y.t);
+ return compCache[slug]={t:Date.now(),ok:!!(ev.length||groups.length),ev,groups}
+}
+async function showComp(){
+ $("#compList").hidden=!!compSlug;$("#compDetail").hidden=!compSlug;if(!compSlug){drawComps();return}
+ const slug=compSlug,l=LG.find(x=>x[0]===slug);$("#compTitle").textContent="🏆 "+l[1];$("#compStar").textContent=cfav.includes(slug)?"★":"☆";
+ const box=$("#compBody");skeleton(box,4);const d=await compData(slug);if(compSlug!==slug)return;box.replaceChildren();
+ $("#compInfo").textContent=d.ok?"Actualizado "+new Date(d.t).toLocaleTimeString():"";
+ if(!d.ok)return note2(box,"No pude cargar datos de esta competición (puede no estar disponible en la fuente). Probá con ↻.");
+ if(compTab==="m")drawCompMatches(box,d);else drawCompTable(box,d);
+}
+function drawCompMatches(box,d){
+ const sec=(t,list,msg)=>{const h=document.createElement("h3");h.className="sec";h.textContent=t;box.append(h);const w=document.createElement("div");w.className="mlist";box.append(w);
+  if(!list.length)note2(w,msg);list.slice(0,40).forEach(m=>w.append(matchRow(m)))};
+ sec("Próximos y en vivo",d.ev.filter(m=>m.state!=="post"),"No hay partidos programados en las próximas semanas.");
+ sec("Resultados recientes",d.ev.filter(m=>m.state==="post").reverse(),"Sin resultados recientes.");
+}
+function toggleTeam(n){const k=n.toLowerCase();teams=teams.includes(k)?teams.filter(x=>x!==k):[...teams,k];store.set("lmax18-teams",teams);toast(teams.includes(k)?"Siguiendo a "+n:"Dejaste de seguir a "+n)}
+function drawCompTable(box,d){
+ if(!d.groups.length)return note2(box,"Esta competición no tiene tabla en la fuente (por ejemplo, copas por eliminación).");
+ const sv=(e,k)=>{const s=(e.stats||[]).find(x=>x.name===k);return s?(s.displayValue??s.value):"-"};
+ d.groups.forEach(g=>{
+  if(g.name){const h=document.createElement("h3");h.className="sec";h.textContent=g.name;box.append(h)}
+  const wrap=document.createElement("div");wrap.style.overflowX="auto";const tb=document.createElement("table");tb.className="tbl";
+  const hr=tb.insertRow();["#","Equipo","PJ","G","E","P","DG","Pts"].forEach(t=>{const th=document.createElement("th");th.textContent=t;hr.append(th)});
+  [...g.rows].sort((a,b)=>(+sv(a,"rank")||99)-(+sv(b,"rank")||99)||(+sv(b,"points")||0)-(+sv(a,"points")||0)).forEach((e,i)=>{
+   const n=(e.team||{}).displayName||"?",r=tb.insertRow();if(mine(n))r.className="mine";
+   [i+1,n,sv(e,"gamesPlayed"),sv(e,"wins"),sv(e,"ties"),sv(e,"losses"),sv(e,"pointDifferential"),sv(e,"points")].forEach((v,j)=>{const td=r.insertCell();td.textContent=v;if(j===1){td.className="tn";td.title="Tocá para seguir";td.onclick=()=>{toggleTeam(n);showComp()}}})});
+  wrap.append(tb);box.append(wrap)});
+}
+$("#compBack").onclick=()=>{compSlug=null;showComp()};
+$("#compM").onclick=()=>{compTab="m";setTabs();showComp()};$("#compT").onclick=()=>{compTab="t";setTabs();showComp()};
+$("#compCh").onclick=()=>{const l=LG.find(x=>x[0]===compSlug);if(l)openCountry(l[2]==="*"?"":l[2])};
+$("#compRf").onclick=()=>{delete compCache[compSlug];showComp()};
+/* buscador global */
+const SECS=[["now","⏱ Ahora"],["matches","⚽ Partidos"],["comps","🏆 Competiciones"],["foot","📺 Canales de fútbol"],["news","📰 Noticias"],["movies","🎬 Cine y series"],["countries","🌎 Países"],["settings","⚙ Ajustes"]];
+function palDraw(){
+ const q=$("#palQ").value.toLowerCase().trim(),box=$("#palR"),items=[];box.replaceChildren();
+ if(!q)recents.slice(0,5).map(k=>channels.find(c=>c.key===k)).filter(Boolean).forEach(c=>items.push(["🕘 "+c.name,()=>play(c)]));
+ SECS.forEach(([v,t])=>{if(!q||t.toLowerCase().includes(q))items.push([t,()=>{if(v==="comps")compSlug=null;go(v)}])});
+ if(q){LG.filter(l=>l[1].toLowerCase().includes(q)).slice(0,5).forEach(l=>items.push(["🏆 "+l[1],()=>openComp(l[0])]));
+  channels.filter(c=>c.name.toLowerCase().includes(q)).slice(0,8).forEach(c=>items.push(["📺 "+c.name,()=>play(c)]));[...new Set(matches.flatMap(m=>[m.h,m.a]))].filter(n=>n.toLowerCase().includes(q)).slice(0,4).forEach(n=>items.push(["⚽ "+n,()=>{go("matches");$("#mq").value=n;drawMatches()}]))}
+ items.slice(0,14).forEach(([t,f],i)=>{const b=document.createElement("button");b.textContent=t;if(!i)b.className="sel";b.onclick=()=>{$("#pal").close();f()};box.append(b)});
+}
+function openPal(){$("#pal").showModal();$("#palQ").value="";palDraw();$("#palQ").focus()}
+$("#palQ").oninput=palDraw;$("#palQ").onkeydown=e=>{if(e.key==="Enter"){const b=$("#palR button");if(b)b.click()}};
+$("#bSearch").onclick=openPal;
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPal()}});
+/* ajustes */
+function drawTeams(){const b=$("#teamsList");b.replaceChildren();if(!teams.length)note2(b,"No seguís equipos todavía (tocá un equipo en Partidos o en una tabla).");
+ teams.forEach(t=>{const x=document.createElement("button");x.className="chip";x.textContent="★ "+t+" ✖";x.onclick=()=>{teams=teams.filter(y=>y!==t);store.set("lmax18-teams",teams);drawTeams()};b.append(x)})}
+const THEMES=[["medianoche",""],["esmeralda","esmeralda"],["carbon","carbon"],["dorado","dorado"]];let thI=Math.max(0,THEMES.findIndex(t=>t[0]===store.get("lmax23-theme","medianoche")));
+const applyTheme=()=>{document.body.dataset.theme=THEMES[thI][1];$("#sTheme").textContent="Tema: "+THEMES[thI][0];store.set("lmax23-theme",THEMES[thI][0])};
+$("#sTheme").onclick=()=>{thI=(thI+1)%THEMES.length;applyTheme()};applyTheme();
+const applyHero=()=>{document.body.classList.toggle("nohero",!!set.nohero);$("#sHero").textContent="Portada: "+(set.nohero?"oculta":"visible")};
+$("#sHero").onclick=()=>{set.nohero=set.nohero?0:1;saveSet();applyHero()};applyHero();
+$("#sRetry").onclick=()=>{for(const u in health)if(health[u][0]===0)delete health[u];store.set("lmax18-health",health);build();render();verify()};
+$("#sReset").onclick=()=>{if(!confirm("¿Borrar favoritos, equipos, ajustes y verificaciones?"))return;Object.keys(localStorage).filter(k=>k.startsWith("lmax")).forEach(k=>localStorage.removeItem(k));location.reload()};
+document.querySelector("header h1").onclick=()=>go("now");
+/* ---------- V24 ---------- */
+const HDR={};
+function pxUrl(u){const h=HDR[u];return "/proxy?u="+encodeURIComponent(u)+(h&&h.r?"&r="+encodeURIComponent(h.r):"")+(h&&h.u?"&ua="+encodeURIComponent(h.u):"")}
+fetch("/check?u=x").then(r=>{$("#srv").textContent=r.ok?"🟢 proxy":"🟠 sin proxy"}).catch(()=>{$("#srv").textContent="🔴 sin servidor";toast("Abrí LMAX con: python lmax_v24.py (hace falta para el proxy y la verificación)")});
+[["Pluto TV","https://pluto.tv","TV en vivo y cine gratis con anuncios"],["Tubi","https://tubitv.com","Películas y series gratis con anuncios"],["Plex","https://watch.plex.tv","TV en vivo y películas gratis"],["RTVE Play","https://www.rtve.es/play/","Series, cine y TV pública de España"],["Cine.ar Play","https://play.cine.ar","Cine argentino (INCAA)"],["Retina Latina","https://www.retinalatina.org","Cine latinoamericano gratis"],["TV Pública","https://www.tvpublica.com.ar","TV pública argentina en vivo"],["DeporTV","https://www.deportv.gob.ar","Deportes de la TV pública argentina"]].forEach(([n,u,t],i)=>{
+ const a=document.createElement("a");a.className="card nolead";a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.style.setProperty("--d",i*40+"ms");
+ const st=document.createElement("strong");st.textContent=n;const p=document.createElement("p");p.className="muted";p.textContent=t;a.append(st,p);addTilt(a);$("#legal").append(a)});
+let wl=null;async function wake(on){try{if(on&&"wakeLock" in navigator&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch{}}
+pv.addEventListener("playing",()=>wake(true));pv.addEventListener("pause",()=>wake(false));
+{const f=$("#bFit").onclick,e=$("#bEnh").onclick;$("#bFit").onclick=()=>{f();store.set("lmax24-fit",pv.classList.contains("fill"))};$("#bEnh").onclick=()=>{e();store.set("lmax24-enh",enhI)};
+ if(store.get("lmax24-fit",false))pv.classList.add("fill");enhI=store.get("lmax24-enh",0);pv.style.filter=ENH[enhI]||""}
+const applyQ=()=>{$("#sQuiet").textContent="Avisos del sistema: "+(set.quiet?"silenciados":"activos");$("#sQuiet").classList.toggle("active",!set.quiet)};
+$("#sQuiet").onclick=()=>{set.quiet=set.quiet?0:1;saveSet();applyQ()};applyQ();
+$("#teamAdd").onclick=()=>{const v=$("#teamIn").value.trim().toLowerCase();if(!v)return;if(!teams.includes(v)){teams.push(v);store.set("lmax18-teams",teams)}$("#teamIn").value="";drawTeams();toast("Siguiendo a "+v)};
+$("#compStar").onclick=()=>{if(!compSlug)return;cfav=cfav.includes(compSlug)?cfav.filter(x=>x!==compSlug):[...cfav,compSlug];store.set("lmax23-cfav",cfav);$("#compStar").textContent=cfav.includes(compSlug)?"★":"☆"};
+load();setInterval(load,900000);go(startView);
 </script></body></html>
